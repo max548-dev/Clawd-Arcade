@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clawd Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <a class="back" href="index.html">← arcade</a>
+    <h1 id="title">…</h1>
+    <div class="hud">score <b id="score">0</b> <span class="sep">·</span> record <b id="best">0</b></div>
+    <div class="snd" id="snd" hidden></div>
+    <button class="btn ghost fs-btn" id="fs" type="button" title="Fullscreen (F)" aria-pressed="false" hidden>⤢ fullscreen</button>
+  </header>
+
+  <main class="game-layout">
+    <div class="stage">
+      <canvas id="cv" tabindex="0"></canvas>
+      <div class="fs-hud">score <b id="fs-score">0</b> · record <b id="fs-best">0</b></div>
+      <button class="fs-exit" id="fs-exit" type="button" title="Fullscreen sluiten (F of Esc)">✕</button>
+      <div class="overlay" id="overlay" hidden></div>
+    </div>
+    <aside class="board">
+      <h2>Top 10</h2>
+      <ol id="board"></ol>
+      <p class="dag" id="dag" hidden></p>
+      <p class="mode" id="mode"></p>
+    </aside>
+  </main>
+  <p class="controls" id="controls"></p>
+
+  <script src="js/pixel.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/profiel.js"></script>
+  <script src="js/games/run.js"></script>
+  <script src="js/games/catch.js"></script>
+  <script src="js/games/squash.js"></script>
+  <script src="js/games/snake.js"></script>
+  <script src="js/games/hop.js"></script>
+  <script src="js/games/toren.js"></script>
+  <script src="js/games/rpg.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>

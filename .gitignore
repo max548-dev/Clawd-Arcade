@@ -1,0 +1,10 @@
+# Scores van jezelf; de server maakt dit bestand vanzelf aan
+data/scores.json
+data/*.tmp
+
+# Systeem en editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json

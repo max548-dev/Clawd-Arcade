@@ -1,0 +1,69 @@
+{
+  "badges": [
+    { "id": "eerste", "naam": "Hallo wereld", "tekst": "Speel je eerste potje.", "stat": "potjes", "doel": 1 },
+    { "id": "vaste_klant", "naam": "Vaste klant", "tekst": "Speel 25 potjes.", "stat": "potjes", "doel": 25 },
+    { "id": "alleseter", "naam": "Alleseter", "tekst": "Speel alle zeven spellen een keer uit.", "stat": "spellen", "doel": 7 },
+    { "id": "sprinter", "naam": "Sprinter", "tekst": "Haal 1000 punten in Clawd Run.", "stat": "score_run", "doel": 1000 },
+    { "id": "regendans", "naam": "Regendans", "tekst": "Haal een combo van 30 in Token Regen.", "stat": "combo_catch", "doel": 30 },
+    { "id": "pletter", "naam": "Platgeslagen", "tekst": "Haal een combo van 20 in Bug Squash.", "stat": "combo_squash", "doel": 20 },
+    { "id": "lang_verhaal", "naam": "Lang verhaal", "tekst": "Word 30 tokens lang in Context Snake.", "stat": "lengte_snake", "doel": 30 },
+    { "id": "hoogvlieger", "naam": "Hoogvlieger", "tekst": "Kom 500 meter hoog in Clawd Hop.", "stat": "hoogte_hop", "doel": 500 },
+    { "id": "uptime", "naam": "99,9% uptime", "tekst": "Overleef 10 golven in Server Verdediging.", "stat": "golf_toren", "doel": 10 },
+    { "id": "datacenter", "naam": "Datacenter", "tekst": "Overleef 20 golven in Server Verdediging.", "stat": "golf_toren", "doel": 20 },
+    { "id": "dagritme", "naam": "Dagritme", "tekst": "Haal 3 uitdagingen van de dag op rij.", "stat": "reeks", "doel": 3 },
+    { "id": "gewoonte", "naam": "Gewoontedier", "tekst": "Haal 7 uitdagingen van de dag op rij.", "stat": "reeks", "doel": 7 },
+    { "id": "debugger", "naam": "Debugger", "tekst": "Versla 50 vijanden in de RPG.", "stat": "rpg_vijanden", "doel": 50 },
+    { "id": "held", "naam": "Held van Terminalia", "tekst": "Speel de RPG uit.", "stat": "einden", "doel": 1 },
+    { "id": "alle_eindes", "naam": "En als ik nou...", "tekst": "Zie alle drie de eindes van de RPG.", "stat": "einden", "doel": 3 },
+    { "id": "behulpzaam", "naam": "Behulpzaam", "tekst": "Rond alle vier de zijmissies van de RPG af.", "stat": "missies", "doel": 4 },
+    { "id": "verzamelaar", "naam": "Verzamelaar", "tekst": "Zet 30 verschillende vijanden in je bestiarium.", "stat": "boek", "doel": 30 },
+    { "id": "opgeruimd", "naam": "rm -rf", "tekst": "Versla de geheime superbaas.", "stat": "superbaas", "doel": 1 },
+    { "id": "nog_een_keer", "naam": "Nog een keer!", "tekst": "Speel Nieuw spel+ uit.", "stat": "plus", "doel": 1 }
+  ],
+
+  "kleding": {
+    "kleur": [
+      { "id": "oranje", "naam": "Oranje" },
+      { "id": "creme", "naam": "Crème", "kleur": "#ECE9E1" },
+      { "id": "mint", "naam": "Mint", "kleur": "#7FC8A9" },
+      { "id": "blauw", "naam": "Nachtblauw", "kleur": "#7FA7E8", "badge": "sprinter" },
+      { "id": "roze", "naam": "Roze", "kleur": "#E77FA8", "badge": "regendans" },
+      { "id": "paars", "naam": "Paars", "kleur": "#B08BE8", "badge": "alleseter" },
+      { "id": "virus", "naam": "Virusgroen", "kleur": "#9BE564", "badge": "debugger" },
+      { "id": "goud", "naam": "Goud", "kleur": "#F2D16B", "badge": "gewoonte" }
+    ],
+    "hoofd": [
+      { "id": "geen", "naam": "Niets" },
+      { "id": "pet", "naam": "Petje", "acc": "cap", "accColor": "#4F7FC4" },
+      { "id": "feest", "naam": "Feestmuts", "acc": "feest", "badge": "dagritme" },
+      { "id": "blad", "naam": "Blaadje", "acc": "leaf", "badge": "lang_verhaal" },
+      { "id": "propeller", "naam": "Propellerpet", "acc": "propeller", "badge": "hoogvlieger" },
+      { "id": "helm", "naam": "Bouwhelm", "acc": "cap", "accColor": "#F2D16B", "badge": "uptime" },
+      { "id": "tovenaar", "naam": "Tovenaarshoed", "acc": "hat", "badge": "held" },
+      { "id": "halo", "naam": "Aureool", "acc": "halo", "badge": "behulpzaam" },
+      { "id": "kroon", "naam": "Kroon", "acc": "kroon", "badge": "opgeruimd" }
+    ],
+    "gezicht": [
+      { "id": "geen", "naam": "Niets" },
+      { "id": "bril", "naam": "Bril", "acc": "glasses" },
+      { "id": "zonnebril", "naam": "Zonnebril", "acc": "zonnebril", "badge": "pletter" },
+      { "id": "snor", "naam": "Snor", "acc": "snor", "badge": "vaste_klant" },
+      { "id": "sjaal", "naam": "Sjaal", "acc": "scarf", "accColor": "#C0392B", "badge": "verzamelaar" }
+    ]
+  },
+
+  "uitdagingen": [
+    { "spel": "run", "feit": "score", "doel": 600, "tekst": "Haal 600 punten in Clawd Run." },
+    { "spel": "toren", "feit": "golf", "doel": 6, "tekst": "Overleef 6 golven in Server Verdediging." },
+    { "spel": "catch", "feit": "combo", "doel": 20, "tekst": "Haal een combo van 20 in Token Regen." },
+    { "spel": "snake", "feit": "lengte", "doel": 20, "tekst": "Word 20 tokens lang in Context Snake." },
+    { "spel": "hop", "feit": "hoogte", "doel": 250, "tekst": "Kom 250 meter hoog in Clawd Hop." },
+    { "spel": "squash", "feit": "combo", "doel": 12, "tekst": "Haal een combo van 12 in Bug Squash." },
+    { "spel": "run", "feit": "tokens", "doel": 20, "tekst": "Pak 20 tokens in één potje Clawd Run." },
+    { "spel": "catch", "feit": "score", "doel": 700, "tekst": "Haal 700 punten in Token Regen." },
+    { "spel": "toren", "feit": "score", "doel": 800, "tekst": "Haal 800 punten in Server Verdediging." },
+    { "spel": "squash", "feit": "score", "doel": 500, "tekst": "Haal 500 punten in Bug Squash." },
+    { "spel": "snake", "feit": "score", "doel": 250, "tekst": "Haal 250 punten in Context Snake." },
+    { "spel": "hop", "feit": "score", "doel": 400, "tekst": "Haal 400 punten in Clawd Hop." }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "site": {
+    "title": "Clawd Arcade",
+    "tagline": "Verveling? Niet meer. Zeven spelletjes met Clawd, het Claude Code poppetje."
+  },
+  "games": [
+    {
+      "id": "run",
+      "title": "Clawd Run",
+      "description": "Ren door de terminal, spring over bugs en pak de ✻ tokens. Vliegende bugs? Blijf laag. Het gaat steeds sneller.",
+      "controls": "Spatie / ↑ / klik = springen (nog een keer in de lucht = dubbele sprong) · P = pauze",
+      "settings": {
+        "startSpeed": 320,
+        "maxSpeed": 760,
+        "accel": 9,
+        "gravity": 2300,
+        "jump": 780
+      }
+    },
+    {
+      "id": "catch",
+      "title": "Token Regen",
+      "description": "Het regent tokens! Vang de oranje ✻ voor punten en combo's, ontwijk de bugs. Je hebt drie levens.",
+      "controls": "← → / A D / muis of vinger = bewegen · P = pauze",
+      "settings": {
+        "lives": 3,
+        "moveSpeed": 540
+      }
+    },
+    {
+      "id": "squash",
+      "title": "Bug Squash",
+      "description": "Bugs duiken op in je editor-vensters. Klik ze plat voordat ze wegkruipen! Oranje bugs zijn snel en geven meer punten. Sla Clawd niet, dat kost punten.",
+      "controls": "Klik / tik op de bugs · 45 seconden · P = pauze",
+      "settings": {
+        "time": 45
+      }
+    },
+    {
+      "id": "snake",
+      "title": "Context Snake",
+      "description": "Clawd eet tokens en zijn context window groeit. Botst hij tegen de rand, zichzelf of een bug, dan is het game over. Gouden ✻ verdwijnt snel, maar is 50 punten waard.",
+      "controls": "Pijltjes / WASD / vegen op je telefoon · P = pauze",
+      "settings": {
+        "startStep": 0.12,
+        "minStep": 0.055
+      }
+    },
+    {
+      "id": "hop",
+      "title": "Clawd Hop",
+      "description": "Stuiter zo hoog mogelijk omhoog. Gestippelde crème platforms breken onder je voeten, lichtoranje platforms bewegen. Val je naar beneden, dan ben je af.",
+      "controls": "← → / A D / muis of vinger = bewegen · door de rand = andere kant · P = pauze",
+      "settings": {
+        "gravity": 1500,
+        "bounce": 740,
+        "moveSpeed": 440
+      }
+    },
+    {
+      "id": "toren",
+      "title": "Server Verdediging",
+      "description": "Golven bugs kruipen richting je server. Zet Clawds langs het pad, maak ze sterker en hou het zo lang mogelijk vol. Elke vijfde golf komt er een baas mee.",
+      "controls": "1-4 = Clawd kiezen · klik = neerzetten of aanklikken · U = beter · X = verkopen · spatie = volgende golf · P = pauze",
+      "settings": {
+        "levens": 10,
+        "geld": 130,
+        "pauze": 12
+      }
+    },
+    {
+      "id": "rpg",
+      "title": "Clawd en het Gebroken Kristal",
+      "description": "Een RPG-avontuur in vier hoofdstukken, met muziek en stemmen! Eerst breekt het Context Kristal, dan wil Evil Boss Dennis eeuwig vergaderen, en daarna vult een virus de stilte. Veertien gebieden, maatjes die meevechten en drie eindes. Je keuzes bepalen wie je helpt en hoe moeilijk het wordt. Je voortgang wordt automatisch bewaard.",
+      "controls": "Pijltjes/WASD = lopen · Spatie/E = praten en kiezen · X = terug in menu's · B = boek · P = pauze · muis/vinger werkt ook",
+      "settings": {}
+    }
+  ]
+}

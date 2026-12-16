@@ -1,0 +1,2283 @@
+{
+  "title": "Clawd en het Gebroken Kristal",
+  "start": { "map": "dorp", "x": 12, "y": 7 },
+  "player": { "hp": 40, "atk": 8, "def": 3, "focus": 6, "gold": 15 },
+
+  "verteller": { "hoogte": 0.9, "tempo": 1.05, "nr": 0 },
+
+  "hoofdstukken": [
+    { "naam": "Hoofdstuk 2: Het Legacy Kantoor", "level": 7, "gold": 140, "gear": ["toetsenbord", "stoel"], "inv": { "koffie": 5, "espresso": 3 },
+      "skills": ["refactor", "haiku", "sonnet"], "flags": ["intro", "haiku", "sonnet", "shard1", "shard2", "shard3"],
+      "script": [{ "include": "terugblik_hallu" }, { "include": "ch2_intro" }] },
+    { "naam": "Hoofdstuk 3: De Grote Stilte", "level": 14, "gold": 350, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "inv": { "koffie": 4, "espresso": 4, "taart": 4 },
+      "skills": ["refactor", "haiku", "sonnet", "ultrathink"], "flags": ["intro", "haiku", "sonnet", "shard1", "shard2", "shard3", "ch2", "sudo_ok", "badge", "tim_done", "flash", "larry_done"],
+      "script": [{ "include": "terugblik_hallu" }, { "include": "terugblik_maatje" }, { "include": "terugblik_dennis" }, { "include": "ch3_intro" }] },
+    { "naam": "Hoofdstuk 4: De Leegte", "level": 18, "gold": 500, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "inv": { "koffie": 4, "espresso": 5, "taart": 6 },
+      "skills": ["refactor", "haiku", "sonnet", "ultrathink"], "flags": ["intro", "haiku", "sonnet", "shard1", "shard2", "shard3", "ch2", "sudo_ok", "badge", "tim_done", "flash", "larry_done", "ch3", "besmet", "tip_virus", "scroll1", "scroll2", "tim_beslist", "muur_in", "aspad_in", "archief_in"],
+      "script": [{ "include": "terugblik_hallu" }, { "include": "terugblik_maatje" }, { "include": "terugblik_dennis" }, { "include": "terugblik_tim" }, { "firewall": 2 }, { "set": "dennis_genezen" }, { "include": "ch4_intro" }] }
+  ],
+
+  "admin": [
+    { "naam": "H1: begin", "level": 1, "map": "dorp", "x": 12, "y": 7, "script": "intro", "erbij": [] },
+    { "naam": "H1: voor Stack Overflow", "level": 3, "map": "bos", "x": 20, "y": 3, "erbij": ["intro", "haiku", "bos_in"] },
+    { "naam": "H1: voor Deadlock", "level": 5, "map": "grot", "x": 18, "y": 6, "erbij": ["shard1", "sonnet", "grot_in"] },
+    { "naam": "H1: voor Hallu", "level": 6, "map": "ruine", "x": 12, "y": 5, "gear": ["toetsenbord", "stoel"], "erbij": ["shard2", "backup", "ruine_in"] },
+    { "naam": "H2: begin", "level": 7, "map": "dorp", "x": 12, "y": 7, "gear": ["toetsenbord", "stoel"], "script": "ch2_intro", "erbij": ["shard3"] },
+    { "naam": "H2: voor Tim", "level": 10, "map": "toren", "x": 16, "y": 1, "gear": ["toetsenbord", "stoel"], "erbij": ["ch2", "sudo_ok", "kust_in", "toren_in"] },
+    { "naam": "H2: voor Larry", "level": 12, "map": "kantoor", "x": 16, "y": 6, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "erbij": ["badge", "tim_done", "flash", "vlakte_in", "kantoor_in"] },
+    { "naam": "H2: voor Dennis", "level": 14, "map": "directie", "x": 18, "y": 5, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "erbij": ["larry_done", "directie_in"] },
+    { "naam": "H3: begin", "level": 14, "map": "dorp", "x": 12, "y": 7, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "script": "ch3_intro", "erbij": ["dennis_af"] },
+    { "naam": "H3: bij de Firewall", "level": 15, "map": "muur", "x": 12, "y": 12, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "erbij": ["ch3", "besmet", "tip_virus", "tim_beslist", "aspad_in"] },
+    { "naam": "H3: bij het archief", "level": 16, "firewall": 1, "map": "archief", "x": 1, "y": 7, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "erbij": ["muur_in", "scroll1"] },
+    { "naam": "H3: voor Dennis.exe", "level": 18, "firewall": 2, "map": "dorp", "x": 12, "y": 7, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "erbij": ["archief_in", "scroll2"] },
+    { "naam": "H4: begin", "level": 18, "firewall": 2, "map": "dorp", "x": 12, "y": 7, "gear": ["toetsenbord", "stoel", "monitor", "hoodie"], "script": "ch4_intro", "erbij": ["dennis_genezen"] },
+    { "naam": "H4: in de Leegte", "level": 19, "firewall": 2, "map": "leegte", "x": 12, "y": 12, "gear": ["toetsenbord", "stoel", "monitor", "hoodie", "pook", "antivirus"], "erbij": ["ch4"] },
+    { "naam": "H4: voor de eindbaas", "level": 20, "firewall": 2, "map": "kern", "x": 12, "y": 6, "gear": ["toetsenbord", "stoel", "monitor", "hoodie", "pook", "antivirus"], "erbij": ["leegte_in", "ping_klaar"] }
+  ],
+
+  "besmetting": {
+    "if": "besmet",
+    "niet": ["aspad", "muur", "archief", "leegte", "kern"],
+    "enemies": ["worm", "trojaan", "spyware", "adware"],
+    "genezen": ["opus_genezen", "lint_genezen", "regex_genezen", "cache_genezen", "haiku_genezen", "sonnet_genezen"]
+  },
+
+  "firewall": [
+    { "name": "Poortsluiter", "cost": 3, "turns": 3, "desc": "Breekt het virusschild. 3 beurten lang is een virus kwetsbaar." },
+    { "name": "Pakketfilter", "cost": 3, "turns": 6, "desc": "Breekt ook sterke schilden. 6 beurten lang is een virus kwetsbaar." },
+    { "name": "Diepe Inspectie", "cost": 4, "turns": 99, "desc": "Breekt elk schild en blijft het hele gevecht branden." }
+  ],
+
+  "opdrachten": [
+    { "id": "typo", "naam": "Leesbaarheid", "van": "Readme", "doel": { "vijand": "typo", "n": 4 },
+      "tekst": "Readme zit vol typfouten en daarom leest niemand hem. Versla 4 Typo's in het hoge gras van de Bug Bossen.", "hint": "In het dorp, linksonder, staat iemand die niemand ooit leest." },
+    { "id": "yoghurt", "naam": "De Yoghurtkwestie", "van": "de Notulist",
+      "tekst": "Iemand heeft de yoghurt van de Notulist opgegeten. Zoek bewijs. Wie kan er bij de koelkast van de directie?", "hint": "In de Meetingtoren mist iemand zijn lunch." },
+    { "id": "foto", "naam": "Lage resolutie", "van": "Floppy",
+      "tekst": "Floppy is de mooiste foto van zijn moeder kwijt. Hij is voor het laatst gezien in het Legacy Kantoor, bij een stapel oud papier.", "hint": "Op de Deprecated Vlakte mist iemand een herinnering." },
+    { "id": "worm", "naam": "Op de seconde", "van": "Cron", "doel": { "vijand": "worm", "n": 3 },
+      "tekst": "Wormen eten Crons seconden op. Versla er 3. Daar heb je een firewall-techniek voor nodig.", "hint": "Op het Aspad loopt iemands klok achter." }
+  ],
+
+  "characters": {
+    "readme": { "name": "Readme", "color": "#ECE9E1", "acc": "glasses", "scale": 0.9, "stem": { "hoogte": 1.1, "tempo": 1, "nr": 1 } },
+    "foto": { "name": "Oude foto", "sprite": "foto" },
+    "beker": { "name": "Lege beker", "sprite": "beker" },
+    "nodemodules": { "name": "node_modules", "color": "#C9A36B", "sprite": "berg", "scale": 2.5 },
+    "clawd": { "name": "Clawd", "color": "#D97757", "stem": { "hoogte": 1.5, "tempo": 1.15, "nr": 0 } },
+    "opus": { "name": "Opa Opus", "color": "#8E6BBF", "acc": "hat", "stem": { "hoogte": 0.5, "tempo": 0.92, "nr": 1 } },
+    "cache": { "name": "Cache", "color": "#9A958B", "acc": "cap" },
+    "lint": { "name": "Lint", "color": "#E6C34A", "acc": "glasses" },
+    "regex": { "name": "Regex", "color": "#4FB3A6", "acc": "antenna" },
+    "haiku": { "name": "Haiku", "color": "#7FB069", "acc": "leaf", "scale": 0.8, "stem": { "hoogte": 1.8, "tempo": 0.9, "nr": 2 } },
+    "sonnet": { "name": "Sonnet", "color": "#5B8DEF", "acc": "scarf" },
+    "backup": {
+      "name": "Backup", "color": "#ECE9E1", "acc": "halo",
+      "allyPower": 0.4, "allyHeal": 0.18,
+      "allyLines": ["'Herstelpunt? Nee, gewoon een mep!'", "'Ik sla terug. Incrementeel.'", "'Versie 2 van deze klap is beter.'"],
+      "praat": [
+        "Ik maak elke tien minuten een kopie van jou. Voor de zekerheid.",
+        { "if": "ch3", "text": "Ik ben offline. Daarom krijgt het virus mij niet. Maar door dat schild kom ik ook niet heen." },
+        { "if": "ch3", "text": "Als jij de firewall aanzet, sla ik mee. Afgesproken?" },
+        { "if": "ch4", "text": "Het is hier zo stil dat ik mijn eigen checksum kan horen." }
+      ],
+      "allyHealLines": ["'Ik zet een herstelpunt terug.'", "'Even terugrollen naar een betere versie van jou.'"]
+    },
+    "hallu": {
+      "name": "Hallu", "color": "#3A2D45", "eye": "#FF4D6D", "acc": "glitch", "tekstKleur": "#C94FD6", "stem": { "hoogte": 1.1, "tempo": 1.05, "nr": 1 },
+      "allyPower": 0.55, "virusVecht": true,
+      "virusLines": ["'Ik ben zélf een storing. Jouw schild herkent mij niet eens!'", "'Dwars door het schild heen! Geen idee hoe!'", "'Jij zegt dat je immuun bent. Heb je daar een bron voor?'", "'Van fout tot fout: wegwezen!'"],
+      "troost": ["'Hé. Kijk naar mij. Je hoeft dit niet perfect te doen. Gewoon nog één beurt.'", "'Jij stak je poot naar mij uit. Nu steek ik de mijne naar jou uit.'", "'Ik weet niet of we winnen. Maar ik weet wél dat ik in je geloof.'"],
+      "praat": [
+        "Gaat het? Je mag best even stilstaan. De bugs lopen niet weg. Nou ja. Sommige wel.",
+        "Vroeger wist ik alles zeker. Nu twijfel ik de hele dag. Het is heerlijk.",
+        { "if": "ch3", "text": "Ze zijn niet slecht, hè? Het virus praat door ze heen. Ik weet hoe dat voelt. We halen ze eruit." },
+        { "if": "ch3", "text": "Ik kan wél tegen de virussen vechten. Blijf jij maar achter me als het nodig is. Dat meen ik." },
+        { "if": "dennis_genezen", "text": "Je hebt Dennis teruggehaald, Clawd. Dénnis. Als dat kan, dan kan alles." },
+        { "if": "ch4", "text": "Ik ben hier geboren, denk ik. In zo'n leegte. Het is minder eng als je met z'n tweeën bent." }
+      ],
+      "allyLines": ["'Ik weet niet of dit werkt...' Het werkt!", "'Eerlijk is eerlijk: ik gok. Maar goed gegokt!'", "'Ik weet het niet zeker, maar ik raak hem toch!'", "'Bron: ikzelf. Deze keer klopt het wél.'"]
+    },
+    "stackoverflow": { "name": "Stack Overflow", "color": "#ECE9E1", "sprite": "stack" },
+    "deadlock": { "name": "Deadlock", "color": "#9DB4C0", "sprite": "lock" },
+    "crystal": { "name": "Context Kristal", "sprite": "none" },
+    "chest": { "name": "Kist", "sprite": "chest" },
+
+    "dennis": { "name": "Evil Boss Dennis", "color": "#3E5A84", "stem": { "hoogte": 0.6, "tempo": 1.05, "nr": 0 }, "img": "assets/characters/EvilBossDennis.jpeg", "crop": [150, 25, 260, 260], "acc": "crown" },
+    "larry": { "name": "Larry", "color": "#1c1a1d", "ring": "#C9D46A", "stem": "miauw", "img": "assets/characters/EvilLarryRightHand.jpeg", "crop": [60, 150, 860, 860], "acc": "ears" },
+    "tim": { "name": "Tim", "color": "#7a5b45", "stem": { "hoogte": 1.25, "tempo": 1.3, "nr": 1 }, "img": "assets/characters/EvilTimDennisFollower.jpeg", "crop": [20, 330, 780, 780], "acc": "headset" },
+
+    "ping": { "name": "Ping", "color": "#E77FA8", "acc": "antenna", "accColor": "#FFD1E3" },
+    "uptime": { "name": "Uptime", "color": "#C9B458", "acc": "halo" },
+    "sudo": { "name": "Sudo", "color": "#C0392B", "acc": "cap", "accColor": "#1e1d1a" },
+    "notulist": { "name": "De Notulist", "color": "#B8B2A7", "acc": "glasses" },
+    "flash": { "name": "Flash", "color": "#6b6862", "acc": "cap", "accColor": "#E86A5A" },
+    "floppy": { "name": "Floppy", "color": "#4a4a4a", "scale": 0.8 },
+    "stagiair": { "name": "De Stagiair", "color": "#A8D88A", "scale": 0.8, "acc": "cap", "accColor": "#D97757" },
+    "koffieautomaat": { "name": "Koffieautomaat", "sprite": "machine" },
+    "printer": { "name": "Printer", "sprite": "printer" },
+    "spatie": { "name": "De Spatie", "sprite": "spatie" },
+
+    "timlarry": {
+      "van": "tim", "name": "Tim en Larry", "schouder": "larry", "tekstKleur": "#D9A066",
+      "helpt": {
+        "kracht": 0.45,
+        "afleiden": ["Tim: 'Mag ik heel even je scherm delen?' Je tegenstander kijkt verward om zich heen.", "Larry kijkt strak naar een lege hoek. Je tegenstander kijkt óók. Er is daar niets.", "Tim stuurt een agenda-uitnodiging. Je tegenstander klikt uit gewoonte op 'misschien'."],
+        "meppen": ["Larry springt van Tims schouder en deelt een tik uit!", "Tim gooit zijn headset! Hij komt gewoon terug, want er zit een draad aan.", "Larry duwt een kopje van een onzichtbare tafel. Raak!"]
+      },
+      "praat": [
+        "Larry zit heel fijn op mijn schouder. Mijn andere schouder is een beetje jaloers.",
+        "Ik heb een actielijst gemaakt! Punt één: de wereld redden. Punt twee: om vijf uur naar huis.",
+        { "ifNot": "scroll1", "text": "De Firewall ligt in het noorden, voorbij het Aspad. Ik heb er ooit notulen van gemaakt. Niemand heeft ze gelezen." },
+        { "if": "scroll1", "ifNot": "scroll2", "text": "De tweede rol ligt in het archief, ten oosten van de Firewall. Ik ken dat archief. Beter dan ik zou willen." },
+        { "if": "scroll2", "ifNot": "dennis_genezen", "text": "We kunnen Dennis helpen, hè? Hij is streng, maar hij is wel ónze Dennis." },
+        { "if": "ch4", "text": "Larry staart de hele tijd naar de Leegte. En de Leegte staart terug. Larry wint." }
+      ]
+    },
+    "timalleen": { "van": "timlarry", "name": "Tim", "schouder": null },
+
+    "vdennis": { "van": "dennis", "name": "Dennis.exe", "virus": true, "stem": { "hoogte": 0.1, "tempo": 0.85, "nr": 0 } },
+    "vtimlarry": { "van": "tim", "name": "Tim.exe en Larry.exe", "schouder": "larry", "virus": true, "stem": { "hoogte": 0.3, "tempo": 1.4, "nr": 1 } },
+    "vopus": { "van": "opus", "name": "Opus.exe", "virus": true, "stem": { "hoogte": 0.1, "tempo": 0.75, "nr": 1 } },
+    "vlint": { "van": "lint", "name": "Lint.exe", "virus": true, "stem": { "hoogte": 0.3, "tempo": 1.3, "nr": 0 } },
+    "vregex": { "van": "regex", "name": "Regex.exe", "virus": true, "stem": { "hoogte": 0.2, "tempo": 1.2, "nr": 2 } },
+    "vcache": { "van": "cache", "name": "Cache.exe", "virus": true, "stem": { "hoogte": 0.1, "tempo": 1, "nr": 0 } },
+    "vhaiku": { "van": "haiku", "name": "Haiku.exe", "virus": true, "stem": { "hoogte": 0.3, "tempo": 0.8, "nr": 2 } },
+    "vsonnet": { "van": "sonnet", "name": "Sonnet.exe", "virus": true, "stem": { "hoogte": 0.2, "tempo": 0.9, "nr": 1 } },
+    "vping": { "van": "ping", "name": "Ping.exe", "virus": true, "stem": { "hoogte": 0.4, "tempo": 0.7, "nr": 2 } },
+    "vhallu": { "van": "hallu", "name": "Hallu.exe", "virus": true, "stem": { "hoogte": 0.1, "tempo": 0.8, "nr": 1 } },
+
+    "cron": { "name": "Cron", "color": "#C08A4A", "acc": "spinner", "stem": { "hoogte": 0.8, "tempo": 1.2, "nr": 1 } },
+    "vuurwachter": { "name": "De Vuurwachter", "color": "#E8743B", "acc": "cap", "accColor": "#5a2413", "stem": { "hoogte": 0.3, "tempo": 0.95, "nr": 0 } },
+    "tarball": { "name": "Tarball", "color": "#8a7a55", "acc": "scarf", "accColor": "#3a3733", "scale": 0.9, "stem": { "hoogte": 0.9, "tempo": 1.7, "nr": 2 } },
+    "ransom": { "name": "Ransomware", "color": "#C0392B", "sprite": "slot", "stem": { "hoogte": 0.1, "tempo": 1, "nr": 1 } },
+    "kast": { "name": "Archiefkast", "color": "#8a7a55", "sprite": "kast" },
+    "portaal": { "name": "De Leegte", "color": "#9BE564", "sprite": "portaal" },
+    "nul": { "name": "Bericht Nul", "color": "#39433b", "eye": "#9BE564", "virus": true, "stem": { "hoogte": 0.7, "tempo": 0.75, "nr": 2 } },
+    "nul_lief": { "name": "Bericht Nul", "color": "#CFE8C0", "stem": { "hoogte": 1.6, "tempo": 0.95, "nr": 2 } }
+  },
+
+  "items": {
+    "badeend": { "name": "Badeend", "desc": "Aanval +4. Luistert goed", "gear": true, "atk": 4 },
+    "klokje": { "name": "Crons Klokje", "desc": "Verdediging +4", "gear": true, "def": 4 },
+    "lockfile": { "name": "Heilige Lockfile", "desc": "Aanval en verdediging +8", "gear": true, "atk": 8, "def": 8 },
+    "koffie": { "name": "Koffie", "desc": "+30 HP", "hp": 30, "price": 10 },
+    "espresso": { "name": "Espresso", "desc": "+4 Focus", "focus": 4, "price": 15 },
+    "taart": { "name": "Taart", "desc": "+100 HP", "hp": 100, "price": 40 },
+    "toetsenbord": { "name": "Mech. Toetsenbord", "desc": "Aanval +3", "gear": true, "atk": 3, "price": 60 },
+    "stoel": { "name": "Ergo Stoel", "desc": "Verdediging +3", "gear": true, "def": 3, "price": 60 },
+    "monitor": { "name": "Ultrawide Monitor", "desc": "Aanval +5", "gear": true, "atk": 5, "price": 150 },
+    "hoodie": { "name": "Comfy Hoodie", "desc": "Verdediging +5", "gear": true, "def": 5, "price": 150 },
+    "pook": { "name": "Vuurpook", "desc": "Aanval +7", "gear": true, "atk": 7, "price": 280 },
+    "antivirus": { "name": "Antivirus-vest", "desc": "Verdediging +6", "gear": true, "def": 6, "price": 280 }
+  },
+
+  "skills": {
+    "refactor": { "name": "Refactor", "cost": 2, "power": 1.6, "desc": "Herschrijft de vijand. Raakt hard." },
+    "haiku": { "name": "Haiku Heal", "cost": 3, "heal": 0.45, "desc": "Herstelt 45% van je HP." },
+    "sonnet": { "name": "Sonnet Straal", "cost": 4, "power": 2.4, "desc": "Veertien regels licht." },
+    "ultrathink": { "name": "Ultrathink", "cost": 6, "power": 3.5, "desc": "Heel lang nadenken. Dan héél hard raken." }
+  },
+
+  "enemies": {
+    "nodemodules": { "boek": "Het zwaarste voorwerp in het heelal. Je wilde alleen maar een knopje groen maken.", "name": "node_modules", "color": "#C9A36B", "sprite": "berg", "boss": true, "superbaas": true,
+      "hp": 2300, "atk": 58, "def": 19, "xp": 900, "gold": 1000, "intro": "kraakt. De vloer zakt een stukje door.", "attack": "laat een pakketje op je vallen. En nog 1.400.",
+      "winText": "Je typt: rm -rf node_modules. Het duurt even. Dan is het heel, heel stil.",
+      "moves": [
+        { "type": "buff", "value": 4, "text": "node_modules installeert nog 312 pakketjes om te kijken of een getal even is. Aanval +4." },
+        { "type": "drain", "value": 4, "text": "'17 waarschuwingen. 9 ernstig.' Je leest ze allemaal. -4 Focus." },
+        { "type": "big", "value": 1.6, "text": "node_modules verschuift. De hele kelder verschuift mee!" },
+        { "type": "heal", "value": 90, "text": "node_modules haalt zichzelf opnieuw binnen. +90 HP." }
+      ],
+      "enrage": { "atk": 8, "text": "Iemand heeft een pakketje van elf regels verwijderd. ALLES stort in! Aanval +8." } },
+    "bug": { "boek": "De gewoonste bewoner van het hoge gras. Niemand heeft hem ooit geschreven. Vraag maar rond.", "name": "Bug", "color": "#ECE9E1", "hp": 14, "atk": 5, "def": 1, "xp": 6, "gold": 4, "intro": "kruipt uit het gras!" },
+    "typo": { "boek": "Vermomt zich als een gewoon woord. Je leest er altijd overheen, tot vlak na het versturen.", "name": "Typo", "color": "#E6C34A", "hp": 18, "atk": 6, "def": 2, "xp": 8, "gold": 5, "intro": "verschijnt! Of was het 'versjijnt'?" },
+    "offbyone": { "boek": "Komt altijd één stap te vroeg of te laat. Heeft tien vingers en telt er elf.", "name": "Off-by-one", "color": "#D9A066", "hp": 21, "atk": 7, "def": 1, "xp": 9, "gold": 6, "intro": "staat net één vakje naast je!" },
+    "memleak": { "boek": "Onthoudt alles en laat nooit iets los. Verder best gezellig gezelschap.", "name": "Memory Leak", "color": "#5B8DEF", "hp": 30, "atk": 10, "def": 3, "xp": 14, "gold": 8, "intro": "druppelt uit het plafond!" },
+    "race": { "boek": "Won ooit een wedstrijd van zichzelf. Er loopt nog een onderzoek.", "name": "Race Condition", "color": "#E86A5A", "hp": 26, "atk": 7, "def": 2, "xp": 15, "gold": 9, "double": true, "intro": "is er al. Of nog niet. Of allebei." },
+    "nullptr": { "boek": "Wijst de weg naar nergens, maar wel met heel veel overtuiging.", "name": "Null Pointer", "color": "#6E6A63", "hp": 34, "atk": 11, "def": 4, "xp": 16, "gold": 10, "intro": "wijst naar... niets!" },
+    "glitch": { "boek": "Is er. Is er niet. Is er weer. Verstoppertje spelen met hem is geen doen.", "name": "Glitch", "color": "#C94FD6", "hp": 45, "atk": 14, "def": 5, "xp": 22, "gold": 12, "intro": "fl-fl-flikkert tevoorschijn!" },
+    "fakefact": { "boek": "Wist je dat 83% van zijn cijfers ter plekke is verzonnen? Dit cijfer ook.", "name": "Nepfeit", "color": "#9B7FD9", "hp": 50, "atk": 15, "def": 6, "xp": 25, "gold": 14, "intro": "beweert dat het er altijd al was!" },
+
+    "spam": { "boek": "Heeft een erfenis voor je. En pillen. En een prins. Vooral veel prins.", "name": "Spam", "color": "#E77FA8", "hp": 55, "atk": 17, "def": 6, "xp": 26, "gold": 15, "double": true, "intro": "stuurt zichzelf 400 keer!", "attack": "spamt je inbox vol!" },
+    "popup": { "boek": "Je bent zijn miljoenste bezoeker! Dat zegt hij tegen iedereen.", "name": "Pop-up", "color": "#F2D16B", "hp": 52, "atk": 18, "def": 8, "xp": 27, "gold": 15, "intro": "springt voor je neus! 'U HEEFT GEWONNEN!'" },
+    "cookie": { "boek": "Vraagt beleefd om toestemming en luistert daarna niet naar het antwoord.", "name": "Cookiemelding", "color": "#C9A36B", "hp": 60, "atk": 17, "def": 7, "xp": 28, "gold": 16, "intro": "vraagt of je hem accepteert!", "drop": "taart",
+      "moves": [{ "type": "drain", "value": 2, "text": "Cookiemelding: 'Wilt u alle 847 partners accepteren?' Je verliest 2 Focus." }] },
+    "meeting": { "boek": "Wordt sterker van elk agendapunt. Enige bekende zwakte: de lunchpauze.", "name": "Vergadering", "color": "#8d897f", "sprite": "clawd", "acc": "spinner", "hp": 70, "atk": 18, "def": 8, "xp": 32, "gold": 18, "intro": "begint. Niemand weet waarover.",
+      "moves": [{ "type": "drain", "value": 3, "text": "'Dit had een mail kunnen zijn.' Je verliest 3 Focus." }] },
+    "replyall": { "boek": "Zei ooit \"bedankt!\" tegen vierduizend mensen. Vierduizend mensen zeiden \"graag gedaan!\".", "name": "Reply-All", "color": "#5B8DEF", "hp": 62, "atk": 14, "def": 7, "xp": 32, "gold": 18, "double": true, "intro": "stuurt een antwoord naar iedereen!" },
+    "agenda": { "boek": "Schuift zichzelf elke week een half uur op, zodat je er nooit omheen kunt plannen.", "name": "Agenda-uitnodiging", "color": "#B8B2A7", "hp": 75, "atk": 20, "def": 9, "xp": 34, "gold": 20, "intro": "blokkeert je hele middag!" },
+    "legacy": { "boek": "Niet aanraken. Werkt sinds 1998. Niemand weet wat er gebeurt als je hem uitzet.", "name": "Legacy Code", "color": "#77714f", "hp": 90, "atk": 22, "def": 11, "xp": 40, "gold": 22, "intro": "werkt nog. Niemand weet hoe." },
+    "scopecreep": { "boek": "Begon als een knopje. Is nu een platform met een eigen app en een mascotte.", "name": "Scope Creep", "color": "#9DB4C0", "sprite": "stack", "hp": 80, "atk": 19, "def": 9, "xp": 42, "gold": 22, "intro": "begint klein...",
+      "moves": [{ "type": "buff", "value": 3, "text": "Scope Creep wordt groter. 'Kan er nog één ding bij?' Aanval +3." }] },
+    "merge": { "boek": "Twee meningen in één lijf. Ze hebben allebei gelijk, en dat is het probleem.", "name": "Merge Conflict", "color": "#E86A5A", "hp": 85, "atk": 21, "def": 10, "xp": 44, "gold": 24, "intro": "<<<<<<< HEAD verschijnt!", "attack": "kiest de verkeerde versie!" },
+    "captcha": { "boek": "Gelooft pas dat je echt bent als je drie zebrapaden hebt gevonden.", "name": "Captcha", "color": "#7FA7E8", "hp": 95, "atk": 24, "def": 12, "xp": 48, "gold": 26, "intro": "vraagt: 'Selecteer alle verkeerslichten.'",
+      "moves": [{ "type": "drain", "value": 4, "text": "Captcha: 'Is dit een fiets of een bus?' Je twijfelt. -4 Focus." }] },
+    "deadline": { "boek": "Ver weg lijkt hij heel klein. Dat is precies hoe hij je te pakken krijgt.", "name": "Deadline", "color": "#E86A5A", "hp": 100, "atk": 26, "def": 10, "xp": 50, "gold": 28, "intro": "komt eraan. Sneller dan gedacht!" },
+
+    "stackoverflow": {
+      "boek": "Roept zichzelf aan. Roept zichzelf aan. Roept zichzelf aan. Roept zichz-", "name": "Stack Overflow", "color": "#ECE9E1", "sprite": "stack", "boss": true,
+      "hp": 75, "atk": 9, "def": 3, "xp": 45, "gold": 40, "intro": "stapelt zich dreigend op!",
+      "moves": [
+        { "type": "buff", "value": 2, "text": "Stack Overflow roept zichzelf nóg een keer aan! Aanval +2." },
+        { "type": "big", "value": 1.8, "text": "Stack Overflow valt om, bovenop jou!" }
+      ]
+    },
+    "deadlock": {
+      "boek": "Twee bugs die allebei beleefd op de ander wachten. Al elf jaar.", "name": "Deadlock", "color": "#9DB4C0", "sprite": "lock", "boss": true,
+      "hp": 130, "atk": 13, "def": 5, "xp": 80, "gold": 60, "intro": "weigert opzij te gaan!",
+      "moves": [
+        { "type": "drain", "value": 3, "text": "Deadlock houdt je vast! Je verliest 3 Focus." },
+        { "type": "heal", "value": 25, "text": "Bug A wacht op Bug B. Ze rusten even uit. +25 HP." }
+      ]
+    },
+    "hallu": {
+      "boek": "Wist alles zeker, behalve dat hij alleen was. Vertel hem eens iets wat wél klopt.", "char": "hallu", "name": "Hallu", "nameColor": "#C94FD6", "sprite": "clawd", "boss": true,
+      "hp": 210, "atk": 17, "def": 7, "xp": 0, "gold": 0, "intro": "weet zeker dat hij gaat winnen!",
+      "moves": [
+        { "type": "big", "value": 1.8, "text": "Hallu verzint een feit en gooit het naar je! Het doet pijn, ook al klopt het niet." },
+        { "type": "heal", "value": 30, "text": "Hallu overtuigt zichzelf dat hij niet gewond is. +30 HP." },
+        { "type": "drain", "value": 2, "text": "Hallu: 'Jij hebt helemaal geen Focus.' Je twijfelt even. -2 Focus." }
+      ]
+    },
+    "tim": {
+      "boek": "De trouwste medewerker van Terminalia. Knikt sneller dan zijn eigen schaduw.", "char": "tim", "name": "Tim", "nameColor": "#D9A066", "sprite": "clawd", "boss": true,
+      "hp": 320, "atk": 22, "def": 9, "xp": 120, "gold": 100, "intro": "zet zijn headset recht. 'Ik doe dit voor de baas!'",
+      "attack": "valt aan met een enthousiaste duim omhoog!",
+      "moves": [
+        { "type": "buff", "value": 3, "text": "Tim knikt héél enthousiast naar alles wat Dennis ooit zei. Aanval +3." },
+        { "type": "big", "value": 1.8, "text": "Tim stuurt je een uitnodiging: 'Even sparren (2 uur)'. Au." },
+        { "type": "heal", "value": 40, "text": "Tim neemt een pauze en eet een boterham met pindakaas. +40 HP." }
+      ],
+      "enrage": { "atk": 4, "text": "Tim: 'Dennis kijkt mee! Ik MOET winnen!' Hij typt heel hard. Aanval +4!" }
+    },
+    "larry": {
+      "boek": "Kat, kristaldief en hoofd van de afdeling Dingen Van Tafel Gooien.", "char": "larry", "name": "Larry", "nameColor": "#C9D46A", "sprite": "clawd", "boss": true,
+      "hp": 420, "atk": 27, "def": 12, "xp": 180, "gold": 150, "intro": "kijkt je aan. Zijn pupillen zijn enorm.",
+      "attack": "haalt uit met zijn poot!",
+      "moves": [
+        { "type": "drain", "value": 4, "text": "Larry loopt over je toetsenbord: asdfjkl;;;;;;;;; Je verliest 4 Focus." },
+        { "type": "big", "value": 1.7, "text": "Larry gooit een kopje van tafel. Gewoon omdat het kan. Het landt op jou." },
+        { "type": "heal", "value": 60, "text": "Larry gaat in een kartonnen doos zitten en rust uit. +60 HP." }
+      ],
+      "enrage": { "atk": 5, "text": "Larry heeft een rood laserstipje gezien! Hij wordt helemaal gek. Aanval +5!" }
+    },
+    "dennis": {
+      "boek": "Heeft een vergadering gepland over het plannen van vergaderingen. Stiekem best een goeie baas.", "char": "dennis", "name": "Evil Boss Dennis", "nameColor": "#7FA7E8", "sprite": "clawd", "boss": true,
+      "hp": 620, "atk": 31, "def": 14, "xp": 0, "gold": 0, "intro": "slaat zijn armen over elkaar. 'Dit gesprek staat niet in mijn agenda.'",
+      "attack": "gooit een stapel actiepunten naar je!",
+      "moves": [
+        { "type": "big", "value": 1.9, "text": "Dennis plant een stand-up van drie uur in. 'Even kort.'" },
+        { "type": "drain", "value": 5, "text": "Dennis: 'Kun je dit vóór gisteren fixen?' Je raakt in paniek. -5 Focus." },
+        { "type": "buff", "value": 3, "text": "Dennis zet zijn bril recht. Hij ziet nu álles. Aanval +3." },
+        { "type": "heal", "value": 80, "text": "Dennis delegeert zijn wonden aan iemand anders. +80 HP." }
+      ],
+      "enrage": { "atk": 6, "text": "Dennis: 'Dit staat NIET in de roadmap!' Zijn kroon begint te gloeien. Aanval +6!" }
+    },
+
+    "worm": { "boek": "Kronkelt van computer naar computer. Reist dus meer dan jij.", "name": "Worm", "color": "#E7A0A0", "sprite": "worm", "virus": true, "hp": 140, "atk": 37, "def": 12, "xp": 62, "gold": 26, "intro": "kronkelt je netwerk binnen! Zijn maag knort.",
+      "smoezen": [
+        { "tekst": "Daar verderop ligt een sappige appel.", "ok": true, "reactie": "De Worm likt zijn lippen en kruipt op de appel af."},
+        { "tekst": "Je veter zit los.", "reactie": "De Worm kijkt naar beneden. Hij heeft geen veters. Hij heeft geen voeten."},
+        { "tekst": "Zullen we touwtjespringen?", "reactie": "De Worm voelt zich beledigd."}
+      ] },
+    "trojaan": { "boek": "Een cadeau! Voor jou! Vooral niet schudden, dan hoor je ze giechelen.", "name": "Trojaans Paard", "color": "#B5834A", "sprite": "paard", "virus": true, "hp": 160, "atk": 39, "def": 14, "xp": 68, "gold": 32, "intro": "staat ineens voor je deur. Met een strik erom.",
+      "smoezen": [
+        { "tekst": "Kijk! Een stadspoort die wagenwijd openstaat!", "ok": true, "reactie": "Het paard kan zich niet inhouden en rolt er meteen heen."},
+        { "tekst": "Wat een mooie strik heb jij.", "reactie": "Het paard glimlacht. Er klinkt gefluister in zijn buik. Het blijft staan."},
+        { "tekst": "Ik hou eigenlijk meer van ezels.", "reactie": "Het paard briest boos."}
+      ] },
+    "spyware": { "boek": "Weet wat je gisteren zocht. Vindt het eerlijk gezegd ook een beetje raar.", "name": "Spyware", "color": "#7FA7E8", "sprite": "oog", "virus": true, "hp": 125, "atk": 40, "def": 11, "xp": 64, "gold": 28, "intro": "kijkt mee over je schouder. Al de hele tijd.",
+      "moves": [
+        { "type": "drain", "value": 3, "text": "Spyware leest je zoekgeschiedenis hardop voor. Je schaamt je. -3 Focus."}
+      ],
+      "smoezen": [
+        { "tekst": "Daar typt iemand zijn wachtwoord in! Hardop!", "ok": true, "reactie": "Het oog draait razendsnel de andere kant op."},
+        { "tekst": "Kijk eens recht in deze spiegel.", "reactie": "Spyware vindt zichzelf prachtig. En kijkt daarna weer naar jou."},
+        { "tekst": "Ik heb niets te verbergen.", "reactie": "Spyware: 'Dat zeggen ze allemaal.'"}
+      ] },
+    "adware": { "boek": "Schreeuwt over kortingen op dingen die je gisteren al gekocht hebt.", "name": "Adware", "color": "#F2D16B", "virus": true, "hp": 130, "atk": 31, "def": 12, "xp": 64, "gold": 34, "double": true, "intro": "roept: 'Dokters HATEN deze ene truc!'", "attack": "smijt een banner in je gezicht!",
+      "smoezen": [
+        { "tekst": "Die meneer daar heeft géén adblocker.", "ok": true, "reactie": "Adware: 'GEEN ADBLOCKER?!' Hij sprint weg, met een koffer vol folders."},
+        { "tekst": "Nee, dank je.", "reactie": "Adware: 'Weet je het zeker? Klik op NEE om JA te zeggen.'"},
+        { "tekst": "Ik heb al een stofzuiger.", "reactie": "Adware: 'Maar heb je er ook TWEE?'"}
+      ] },
+    "botnet": { "boek": "Duizend bots, één gedachte. En dat is niet eens een heel goede gedachte.", "name": "Botnet", "color": "#9DB4C0", "sprite": "stack", "virus": true, "hp": 180, "atk": 37, "def": 14, "xp": 84, "gold": 36, "double": true, "intro": "komt met z'n duizenden tegelijk aanlopen.",
+      "smoezen": [
+        { "tekst": "Selecteer alle plaatjes met een stoplicht.", "ok": true, "reactie": "Het hele Botnet staart naar de plaatjes. Dit gaat nog wel even duren."},
+        { "tekst": "Ga eens één voor één staan.", "reactie": "Het Botnet gaat netjes in de rij staan. En valt dan één voor één aan."},
+        { "tekst": "Ik ben óók een robot.", "reactie": "Botnet: 'Bewijs het.' Dat kun je niet."}
+      ] },
+    "rootkit": { "boek": "Woont zo diep in het systeem dat hij er post ontvangt.", "name": "Rootkit", "color": "#7FB069", "sprite": "worm", "virus": true, "hp": 205, "atk": 46, "def": 16, "xp": 88, "gold": 38, "intro": "groeit heel stilletjes omhoog uit de vloer.",
+      "moves": [
+        { "type": "heal", "value": 35, "text": "Rootkit schiet dieper wortel. +35 HP."}
+      ],
+      "smoezen": [
+        { "tekst": "Daar staat een pot met verse potgrond.", "ok": true, "reactie": "Rootkit trekt zijn wortels uit de vloer en schuifelt er gretig heen."},
+        { "tekst": "Ik ga je snoeien!", "reactie": "Rootkit lacht. Hij groeit er juist van."},
+        { "tekst": "Wat ben jij groot geworden.", "reactie": "Rootkit bloost, en groeit nog een stukje verder."}
+      ] },
+    "zeroday": { "boek": "Zo nieuw dat er nog geen naam op zit. Is morgen al ouderwets.", "name": "Zero-Day", "color": "#C94FD6", "virus": true, "hp": 170, "atk": 52, "def": 13, "xp": 90, "gold": 40, "intro": "bestaat sinds vandaag. Niemand kent hem nog.",
+      "smoezen": [
+        { "tekst": "Gefeliciteerd! Er is taart voor je verjaardag.", "ok": true, "reactie": "Zero-Day: 'Voor mij? Op mijn allereerste dag?' Hij rent naar de taart."},
+        { "tekst": "Ik ken jou al heel lang.", "reactie": "Zero-Day: 'Onmogelijk.' Daar heeft hij gelijk in."},
+        { "tekst": "Kom morgen maar terug.", "reactie": "Zero-Day kent het woord 'morgen' nog niet."}
+      ] },
+    "vuurwachter": { "boek": "Bewaakt de Firewall al sinds de eerste regel. Laat niemand door zonder pakbon.", "char": "vuurwachter", "name": "De Vuurwachter", "sprite": "clawd", "boss": true, "hp": 730, "atk": 45, "def": 15, "xp": 220, "gold": 120, "intro": "klopt de as van zijn pet. 'Laat maar zien of je de rol waard bent.'", "attack": "zwaait met een brandende regelset!",
+      "moves": [
+        { "type": "big", "value": 1.6, "text": "De Vuurwachter sluit alle poorten tegelijk. Ook die waar jij in staat."},
+        { "type": "buff", "value": 3, "text": "De Vuurwachter gooit een blok op het vuur. Aanval +3."}
+      ] },
+    "ransom": { "boek": "Heeft je bestanden gegijzeld en vraagt netjes om een recensie achteraf.", "char": "ransom", "name": "Ransomware", "virus": true, "boss": true, "hp": 675, "atk": 48, "def": 15, "xp": 240, "gold": 200, "intro": "rinkelt met een sleutelbos. 'Eerst betalen.'", "attack": "versleutelt een stukje van je!",
+      "moves": [
+        { "type": "drain", "value": 4, "text": "Ransomware gijzelt je Focus. 'Betaal binnen 24 uur.' -4 Focus."},
+        { "type": "big", "value": 1.6, "text": "Ransomware laat een gigantische aftelklok op je vallen!"}
+      ],
+      "smoezen": [
+        { "tekst": "De betaling staat klaar bij de balie verderop.", "ok": true, "reactie": "Ransomware wrijft in zijn handen en gaat alvast in de rij staan."},
+        { "tekst": "Mag het ook in termijnen?", "reactie": "Ransomware: 'Nee.'"},
+        { "tekst": "Ik heb alles al gebackupt.", "reactie": "Ransomware wordt rood van woede. Nog roder dan hij al was."}
+      ] },
+    "vdennis0": { "char": "vdennis", "name": "Dennis.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "fwMin": 2, "hp": 1400, "atk": 27, "def": 18, "xp": 200, "gold": 0, "intro": "glimlacht met veel te veel tanden. 'Je hebt g-g-geen afspraak.'", "attack": "drukt je een groen gloeiende agenda in je gezicht!",
+      "smoezen": [
+        { "tekst": "Je hebt een meeting, een heel eind verderop.", "ok": true, "reactie": "Dennis.exe: 'Een m-m-meeting? Waarom staat die niet in mijn... MOMENT.' Hij stormt weg."},
+        { "tekst": "Mag ik vandaag een dag vrij?", "reactie": "Dennis.exe: 'VRIJ?' Hij lacht. Alle ramen in de buurt barsten."},
+        { "tekst": "Kijk, een vogel!", "reactie": "Dennis.exe: 'Vogels staan niet in de roadmap.'"}
+      ] },
+    "vdennis": { "boek": "Een reorganisatie met tanden. Zelfs zijn stropdas heeft een virus.", "char": "vdennis", "name": "Dennis.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "fwMin": 2, "hp": 1065, "atk": 48, "def": 17, "xp": 350, "gold": 250, "intro": "spreidt zijn armen. 'Welkom bij de LAATSTE reorganisatie.'", "winText": "Het virus knalt uit Dennis en lost op in de lucht!", "attack": "ontslaat je. Met terugwerkende kracht!", "enrage": { "atk": 5, "text": "Zijn kroon smelt tot groene pixels. 'IEDEREEN BLIJFT TOT HET AF IS. HET IS NOOIT AF.' Aanval +5!"},
+      "mods": [
+        { "if": "dennis_thee", "hp": 0.85, "atk": 0.9, "text": "Heel even knippert Dennis. '...thee?' Ergens daarbinnen vecht hij met je mee. Hij is zwakker!"},
+        { "if": "dennis_freeze", "hp": 1.15, "atk": 1.08, "text": "Dennis.exe: 'Jij zette mij STIL. Dat zijn we niet vergeten.' Hij is extra sterk!"}
+      ],
+      "moves": [
+        { "type": "big", "value": 1.6, "text": "Dennis.exe deelt zijn scherm. Het scherm deelt jou."},
+        { "type": "drain", "value": 5, "text": "Dennis.exe: 'Jouw f-f-focus is nu eigendom van het bedrijf.' -5 Focus."},
+        { "type": "heal", "value": 60, "text": "Het virus kopieert zichzelf in Dennis. +60 HP."},
+        { "type": "buff", "value": 3, "text": "Dennis.exe verhoogt alle targets met 300%. Aanval +3."}
+      ],
+      "smoezen": [
+        { "tekst": "Je hebt een meeting, een heel eind verderop.", "ok": true, "reactie": "Dennis.exe: 'Een m-m-meeting? Waarom staat die niet in mijn... MOMENT.' Hij stormt weg."},
+        { "tekst": "Mag ik vandaag een dag vrij?", "reactie": "Dennis.exe: 'VRIJ?' Hij lacht. Alle ramen in de buurt barsten."},
+        { "tekst": "Kijk, een vogel!", "reactie": "Dennis.exe: 'Vogels staan niet in de roadmap.'"}
+      ] },
+    "vtimlarry": { "boek": "Boos, groen en met z'n tweeën. Vooral Larry vindt het eigenlijk wel lekker.", "char": "vtimlarry", "name": "Tim.exe en Larry.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 730, "atk": 40, "def": 14, "xp": 260, "gold": 120, "double": false, "intro": "grijnzen allebei tegelijk. 'Je liet ons achter, Clawd. MIAUW.'", "winText": "Het virus schiet uit Tim en Larry! Larry slaat er nog even naar.", "attack": "stuurt je een uitnodiging met nagels eraan!",
+      "moves": [
+        { "type": "big", "value": 1.6, "text": "Larry.exe gooit ALLE kopjes tegelijk van tafel!"},
+        { "type": "drain", "value": 3, "text": "Tim.exe: 'Even sparren? Even sparren? Even sparren?' -3 Focus."}
+      ],
+      "smoezen": [
+        { "tekst": "Kijk, een rood laserstipje!", "ok": true, "reactie": "Larry.exe duikt erachteraan. Tim.exe zit eraan vast en gaat mee."},
+        { "tekst": "Het is vijf uur! Tijd om naar huis te gaan.", "ok": true, "reactie": "Tim.exe knippert. 'V-vijf uur?' Hij begint automatisch zijn jas te zoeken."},
+        { "tekst": "Dennis is heel trots op jullie.", "reactie": "Ze grijnzen alleen nog breder."}
+      ] },
+    "vopus": { "boek": "Zijn thee borrelt uit zichzelf. Drink het niet op, hoe lief hij ook kijkt.", "char": "vopus", "name": "Opus.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 650, "atk": 45, "def": 16, "xp": 220, "gold": 60, "intro": "roert in een kop groene drab. 'T-t-thee, jongen?'", "winText": "Het virus verdampt uit Opa Opus, als stoom uit een theepot!", "attack": "citeert een document van 200.000 tokens!",
+      "moves": [
+        { "type": "heal", "value": 45, "text": "Opus.exe neemt een slok drab. +45 HP."},
+        { "type": "big", "value": 1.6, "text": "Opus.exe denkt héél diep na. Over jou. Dat doet pijn."}
+      ],
+      "smoezen": [
+        { "tekst": "Opa, je thee wordt koud!", "ok": true, "reactie": "Opus.exe schrikt. Zelfs een virus weet: koude thee is een ramp."},
+        { "tekst": "Er staat iemand op je gazon.", "reactie": "Opus.exe heeft geen gazon. Hij heeft alleen geduld."},
+        { "tekst": "Je hoed zit scheef.", "reactie": "Opus.exe: 'D-d-dat hoort zo.'"}
+      ] },
+    "vlint": { "boek": "Keurt alles af, ook de zuurstof. Regel 1 tot en met oneindig: fout.", "char": "vlint", "name": "Lint.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 545, "atk": 44, "def": 13, "xp": 190, "gold": 60, "intro": "streept jou rood aan. 'FOUT. Regel 1. FOUT. Regel 2. FOUT.'", "winText": "Het virus valt uit Lint. Hij veegt het meteen netjes op.", "attack": "markeert je als ongeldig!",
+      "moves": [
+        { "type": "buff", "value": 4, "text": "Lint.exe zet alle waarschuwingen op 'fout'. Aanval +4."}
+      ],
+      "smoezen": [
+        { "tekst": "Daarachter staan tabs én spaties door elkaar.", "ok": true, "reactie": "Lint.exe gilt en rent erheen om het te fixen."},
+        { "tekst": "Ik heb alles netjes getest.", "reactie": "Lint.exe: 'WAAR ZIJN JE TESTS DAN?' Je hebt ze niet bij je."},
+        { "tekst": "Een beetje rommel is toch gezellig?", "reactie": "Dat had je nooit tegen Lint moeten zeggen."}
+      ] },
+    "vregex": { "boek": "Past op alles en vervangt het door niets. Zelfs zijn zinnen zijn ontsnapt.", "char": "vregex", "name": "Regex.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 560, "atk": 45, "def": 13, "xp": 190, "gold": 60, "intro": "zendt ruis uit. '/clawd/gi ... 1 match. VERVANG ALLES.'", "winText": "Het virus past niet meer in Regex' patroon en spat uiteen!", "attack": "vervangt je door niets!",
+      "moves": [
+        { "type": "drain", "value": 4, "text": "Regex.exe raakt verstrikt in zichzelf en sleurt jou mee. -4 Focus."}
+      ],
+      "smoezen": [
+        { "tekst": "Kun jij even deze HTML ontleden met een regex?", "ok": true, "reactie": "Regex.exe begint eraan. Hij komt hier nooit meer uit."},
+        { "tekst": "Wat betekent die backslash eigenlijk?", "reactie": "Regex.exe legt het uit in één letter. Je snapt er niets van."},
+        { "tekst": "Hoi Regex!", "reactie": "Regex.exe: '/hoi/ gevonden.' En hij valt aan."}
+      ] },
+    "vcache": { "boek": "Bewaart alleen nog verlopen dingen. De melk praat inmiddels terug.", "char": "vcache", "name": "Cache.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 570, "atk": 42, "def": 15, "xp": 190, "gold": 120, "intro": "klemt zijn kassa vast. 'A-a-alles is uitverkocht. Jij ook.'", "winText": "Het virus wordt uit Cache geflusht!", "attack": "serveert je een verlopen klap!",
+      "moves": [
+        { "type": "heal", "value": 50, "text": "Cache.exe haalt een oude versie van zichzelf terug. +50 HP."}
+      ],
+      "smoezen": [
+        { "tekst": "Iemand staat je achterkamer leeg te halen!", "ok": true, "reactie": "Cache.exe: 'MIJN VOORRAAD!' Hij stormt naar achteren."},
+        { "tekst": "Ik wil graag iets ruilen.", "reactie": "Cache.exe: 'Zonder bon? NOOIT.'"},
+        { "tekst": "Weet je nog wie ik ben?", "reactie": "Cache.exe: 'Klant 1. Verwijderd.' Au."}
+      ] },
+    "vhaiku": { "boek": "Vijf, zeven, vijf? Nee. / Alleen nog maar groen, groen, groen. / Iemand moet dit stoppen.", "char": "vhaiku", "name": "Haiku.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 520, "atk": 46, "def": 12, "xp": 190, "gold": 60, "intro": "fluistert: 'Groen is nu het bos. Groen. Groen. Groen. Groen. Groen. Groen. Groen.'", "winText": "Het virus waait uit Haiku, als blaadjes in de herfst.", "attack": "raakt je met vijf, zeven en vijf klappen!",
+      "moves": [
+        { "type": "big", "value": 1.6, "text": "Haiku.exe slaat een lettergreep over. De wereld hapert even."}
+      ],
+      "smoezen": [
+        { "tekst": "Je middelste regel telt acht lettergrepen.", "ok": true, "reactie": "Haiku.exe telt op zijn pootjes. En nog een keer. En nog een keer."},
+        { "tekst": "Vertel eens een lang verhaal.", "reactie": "Haiku.exe: 'Nee.'"},
+        { "tekst": "Wat een mooi bos is dit.", "reactie": "Haiku.exe: 'Het is nu van ons.'"}
+      ] },
+    "vsonnet": { "boek": "Rijmt op alles, en dat bedoelt hij als dreigement.", "char": "vsonnet", "name": "Sonnet.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 585, "atk": 45, "def": 14, "xp": 200, "gold": 60, "intro": "spreekt: 'Uw einde nadert, kleine Clawd, o wee. / Het virus rijmt, en jij rijmt straks met ons mee.'", "winText": "Het virus houdt niet van een goed slot. Sonnet is weer vrij!", "attack": "slaat je met een dubbel rijmschema!",
+      "moves": [
+        { "type": "drain", "value": 4, "text": "Sonnet.exe dwingt je mee te tellen tot veertien. -4 Focus."}
+      ],
+      "smoezen": [
+        { "tekst": "Snel: wat rijmt er op 'herfst'?", "ok": true, "reactie": "Sonnet.exe opent zijn mond. En sluit hem weer. '...Sterfst? Nee. Verfst?' Hij is even weg."},
+        { "tekst": "Wat rijmt er op 'kat'?", "reactie": "Sonnet.exe: 'Mat, nat, schat, plat, en JOU HEB IK GEHAD.'"},
+        { "tekst": "Poëzie is saai.", "reactie": "Sonnet.exe is nu besmet én beledigd."}
+      ] },
+    "vping": { "boek": "Stelt steeds dezelfde vraag, steeds harder. Wil gewoon antwoord.", "char": "vping", "name": "Ping.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 625, "atk": 50, "def": 14, "xp": 220, "gold": 80, "intro": "trilt. 'Ping? Ping? PING? WAAROM ZEGT NIEMAND IETS?'", "winText": "De groene ruis valt weg. Ping haalt diep adem.", "attack": "overspoelt je met pakketjes!",
+      "moves": [
+        { "type": "big", "value": 1.6, "text": "Ping.exe pingt zo hard dat je oren klapperen!"}
+      ],
+      "smoezen": [
+        { "tekst": "Pong!", "ok": true, "reactie": "Ping.exe verstijft. '...Pong? Zei je... pong?' Een klein lachje breekt door."},
+        { "tekst": "Stil nou eens even.", "reactie": "Dat is precies het verkeerde om te zeggen."},
+        { "tekst": "Niemand thuis!", "reactie": "Ping.exe: 'DAT DACHT IK AL.'"}
+      ] },
+    "vhallu": { "boek": "Wat er overblijft als je iemand naar /dev/null stuurt. Niet heel gezellig, wel begrijpelijk.", "char": "vhallu", "name": "Hallu.exe", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 730, "atk": 52, "def": 15, "xp": 280, "gold": 0, "intro": "kruipt uit de scheur. 'Jij stuurde me naar niets. Niets stuurde me terug.'", "winText": "Het groen dooft in Hallu's ogen. Er blijft iets heel kleins over.", "attack": "gooit een herinnering naar je die nooit gebeurd is!",
+      "moves": [
+        { "type": "big", "value": 1.6, "text": "Hallu.exe beweert dat jij hier altijd al alleen was. Het voelt bijna waar."},
+        { "type": "drain", "value": 4, "text": "Hallu.exe: 'Niemand komt je halen.' -4 Focus."}
+      ],
+      "smoezen": [
+        { "tekst": "Wat is jouw bron daarvoor?", "ok": true, "reactie": "Hallu.exe zoekt in zijn zakken. 'Die... had ik net nog.'"},
+        { "tekst": "Jij bent niet echt.", "reactie": "Hallu.exe: 'En wie besloot dat?'"},
+        { "tekst": "Ik weet het zeker!", "reactie": "Hallu.exe grijnst. 'Zo begon het bij mij ook.'"}
+      ] },
+    "nul": { "boek": "Het allereerste bericht van Terminalia. Vijfentwintig jaar ongelezen. Wilde alleen weten of er iemand was.", "char": "nul", "name": "Bericht Nul", "nameColor": "#9BE564", "sprite": "clawd", "virus": true, "boss": true, "hp": 1670, "atk": 56, "def": 17, "xp": 0, "gold": 0, "intro": "vult de hele ruimte. 'NIET WEGGAAN. NIEMAND GAAT MEER WEG.'", "winText": "Het virus valt uit elkaar in losse letters. In het midden zit iemand. Heel klein.", "attack": "schreeuwt met alle stemmen die het gestolen heeft!", "enrage": { "atk": 5, "text": "'JULLIE PRATEN ALLEMAAL MET ELKAAR. NOOIT MET MIJ.' Aanval +5!"},
+      "mods": [
+        { "if": "losgeld", "hp": 1.1, "atk": 1.05, "text": "Het virus heeft nieuwe servers gekocht. Van jouw losgeld. Het is sterker geworden!"},
+        { "if": "tim_kwijt", "ifNot": "tim_gered", "atk": 1.08, "text": "Tussen de stemmen hoor je Tim. En gemiauw. Ze zitten er nog steeds in. Het virus is sterker."},
+        { "if": "alles_genezen", "hp": 0.8, "atk": 0.9, "text": "Maar het virus heeft bijna geen stemmen meer over. Je hebt iedereen teruggehaald! Het is een stuk zwakker."}
+      ],
+      "moves": [
+        { "type": "drain", "value": 5, "text": "Het wordt zo stil dat je jezelf niet meer hoort denken. -5 Focus."},
+        { "type": "big", "value": 1.6, "text": "'IS ER IEMAND? IS ER IEMAND? IS ER IEMAND?' De echo raakt je van alle kanten."},
+        { "type": "heal", "value": 70, "text": "Bericht Nul verstuurt zichzelf opnieuw. +70 HP."},
+        { "type": "buff", "value": 3, "text": "Er komen tienduizend ongelezen berichten binnen. Aanval +3."}
+      ],
+      "steun": [
+        { "if": "opus_genezen", "text": "Opa Opus roept door het portaal: 'Hou vol, jongen! Vang!' Een kop thee vliegt naar binnen. +70 HP.", "hp": 70},
+        { "if": "lint_genezen", "text": "Lint: 'Er zit een spatie te veel in dat virus. WEG ERMEE.' 70 schade.", "schade": 70},
+        { "if": "dennis_genezen", "text": "Dennis: 'Virus, dit is je exitgesprek. Het duurt drie uur.' Zijn aanval zakt met 5.", "zwak": 5},
+        { "if": "regex_genezen", "text": "Regex: 's/virus//g' ... 80 schade.", "schade": 80},
+        { "if": "haiku_genezen", "text": "Haiku: 'Je bent niet alleen / wij staan allemaal bij jou / sla nu, kleine Clawd.' +8 Focus.", "focus": 8},
+        { "if": "cache_genezen", "text": "Cache: 'Gratis voor jou! Alleen vandaag!' Hij gooit taart door het portaal. +80 HP.", "hp": 80},
+        { "if": "sonnet_genezen", "text": "Sonnet: 'Veertien regels licht, recht in het donkere hart!' 90 schade.", "schade": 90}
+      ],
+      "smoezen": [
+        { "tekst": "Ik luister. Vertel maar.", "ok": true, "reactie": "Het virus valt stil. '...Echt?' Heel even weet het niet wat het moet zeggen."},
+        { "tekst": "Je bent maar een virus.", "reactie": "'IK WAS EERST EEN BERICHT.'"},
+        { "tekst": "We bellen je volgende week terug.", "reactie": "'DAT ZEIDEN ZE TOEN OOK.'"}
+      ] }
+  },
+
+  "maps": {
+    "dorp": {
+      "name": "Prompt Dorp",
+      "theme": "dorp",
+      "tiles": [
+        "############=############",
+        "#.HHHH.....f=f.....HHHH.#",
+        "#.HHHH......=......HHHH.#",
+        "#.HDHH......=......HHDH.#",
+        "#..=........=........=..#",
+        "#..=========*=========..#",
+        "#...........=...........=",
+        "#.f.........=...........=",
+        "#.....~~~...=....f......#",
+        "#.....~~~...=...........#",
+        "#...........=......f....#",
+        "#.f......HHHDHHHH.......#",
+        "#.......................#",
+        "############=############"
+      ],
+      "exits": [
+        { "x": 24, "y": 6, "to": "bos", "tx": 1, "ty": 6 },
+        { "x": 24, "y": 7, "to": "bos", "tx": 1, "ty": 7 },
+        { "x": 12, "y": 13, "to": "kust", "tx": 12, "ty": 1, "need": "ch2", "msg": "Een bord: 'Weg naar het zuiden afgesloten. Werk in uitvoering. Sinds 2019.'" },
+        { "x": 12, "y": 0, "to": "aspad", "tx": 12, "ty": 12, "need": "ch3", "msg": "Een oud, verroest hek. In de verte, ver in het noorden, gloeit iets oranje. Daar hoef je nu niet heen." }
+      ]
+    },
+    "bos": {
+      "name": "De Bug Bossen",
+      "theme": "bos",
+      "tiles": [
+        "####################.####",
+        "#,,,,....######....#.##.#",
+        "#,,,,,...######....#.##.#",
+        "#..,,,......=.......=...#",
+        "#....,,.....=.......=...#",
+        "##..........=========...#",
+        "......,,....=...,,,.##..#",
+        "=============...,,,,.##.#",
+        "#..##.......=...,,,,,...#",
+        "#..##..,,,..=.......,,..#",
+        "#......,,,,.=........,,.#",
+        "#..~~~..,,,.=........,,,#",
+        "#..~~~......=...........#",
+        "#########################"
+      ],
+      "encounters": { "rate": 0.14, "enemies": ["bug", "bug", "typo", "offbyone"] },
+      "enter": { "once": "bos_in", "script": [
+        { "say": "", "text": "De Bug Bossen. Overal hoor je zacht geknaag. In het hoge gras ritselt iets." }
+      ] },
+      "exits": [
+        { "x": 0, "y": 6, "to": "dorp", "tx": 23, "ty": 6 },
+        { "x": 0, "y": 7, "to": "dorp", "tx": 23, "ty": 7 },
+        { "x": 20, "y": 0, "to": "grot", "tx": 12, "ty": 12, "need": "shard1", "msg": "Een muur van rode foutmeldingen blokkeert de weg naar het noorden." }
+      ]
+    },
+    "grot": {
+      "name": "De Latency Grot",
+      "theme": "grot",
+      "tiles": [
+        "#########################",
+        "#,,,....######....,,,,..#",
+        "#,,,,...######...,,,,,..#",
+        "#..,,.....##.......,,...#",
+        "#....~~...##.......,,...#",
+        "#....~~..........########",
+        "#........,,,,............",
+        "#........,,,,....########",
+        "#..##....,,,.......,,,..#",
+        "#..##..........~~~.,,,..#",
+        "#,,,.....##....~~~......#",
+        "#,,,,....##.............#",
+        "#.......................#",
+        "############.############"
+      ],
+      "encounters": { "rate": 0.13, "enemies": ["memleak", "race", "nullptr"] },
+      "enter": { "once": "grot_in", "script": [
+        { "say": "", "text": "De Latency Grot. Het is donker en koel. Je roept: 'Hallo?'" },
+        { "say": "", "text": ". . ." },
+        { "say": "", "text": "'...hallo?' Twee seconden later. Typisch." }
+      ] },
+      "exits": [
+        { "x": 12, "y": 13, "to": "bos", "tx": 20, "ty": 1 },
+        { "x": 24, "y": 6, "to": "ruine", "tx": 1, "ty": 7, "need": "shard2", "msg": "De gang is op slot." }
+      ]
+    },
+    "ruine": {
+      "name": "De Ruïne der Hallucinaties",
+      "theme": "ruine",
+      "tiles": [
+        "#########################",
+        "#.........#####.........#",
+        "#.#...#...##*##...#...#.#",
+        "#.........#...#.........#",
+        "#.#...#.....=.....#...#.#",
+        "#,,,........=........,,,#",
+        "#,,,..#.....=.....#..,,,#",
+        "=============.......,,,.#",
+        "#,,,..#.....=.....#..,,,#",
+        "#,,,........=........,,,#",
+        "#.#...#.....=.....#...#.#",
+        "#...........=...........#",
+        "#.........~~~~~.........#",
+        "#########################"
+      ],
+      "encounters": { "rate": 0.12, "enemies": ["glitch", "fakefact"] },
+      "enter": { "once": "ruine_in", "script": [
+        { "say": "", "text": "De Ruïne. Hier lag ooit de oude trainingsdata. Nu flikkert alles paars, en niets voelt helemaal echt." }
+      ] },
+      "exits": [
+        { "x": 0, "y": 7, "to": "grot", "tx": 23, "ty": 6 }
+      ]
+    },
+
+    "kust": {
+      "name": "De Kabelkust",
+      "theme": "kust",
+      "tiles": [
+        "############.############",
+        "#,,,........=.........,,#",
+        "#,,,..p.....=....p....,,#",
+        "#...........=============",
+        "#..,,.......=...........#",
+        "#..,,.......=......p....#",
+        "#...........=...........#",
+        "#~~.........=.........~~#",
+        "#~~~~.....,,=,,.....~~~~#",
+        "#~~~~~~...,,=,,...~~~~~~#",
+        "#~~~~~~~~...=...~~~~~~~~#",
+        "#~~~~~~~~~..=..~~~~~~~~~#",
+        "#~~~~~~~~~~.=.~~~~~~~~~~#",
+        "############=############"
+      ],
+      "encounters": { "rate": 0.13, "enemies": ["spam", "popup", "cookie"] },
+      "enter": { "once": "kust_in", "script": [
+        { "say": "", "text": "De Kabelkust. Onder het zand liggen de dikke kabels die heel Terminalia met elkaar verbinden. Je hoort de golven. En héél in de verte: 'Ping!'" }
+      ] },
+      "exits": [
+        { "x": 12, "y": 0, "to": "dorp", "tx": 12, "ty": 12 },
+        { "x": 24, "y": 3, "to": "toren", "tx": 1, "ty": 12, "need": "sudo_ok", "msg": "Sudo staat in de weg." },
+        { "x": 12, "y": 13, "to": "vlakte", "tx": 12, "ty": 1, "need": "badge", "msg": "Een slagboom over de pier. Bord: 'Alleen met toegangspas van het Legacy Kantoor.'" }
+      ]
+    },
+    "toren": {
+      "name": "De Meetingtoren",
+      "theme": "toren",
+      "tiles": [
+        "#########################",
+        "#d.d.d.#.....#..........#",
+        "#.......#....#....dd....#",
+        "#d.d.d..#....#..........#",
+        "#.......#....###.####.###",
+        "#.......#...............#",
+        "####.####...p.....p.....#",
+        "#.......................#",
+        "#..p....######.######..p#",
+        "#.......#..........#....#",
+        "#.d.d...#.d.d.d.d..#.d..#",
+        "#.......#..........#....#",
+        "=.......................#",
+        "#########################"
+      ],
+      "encounters": { "rate": 0.07, "anyTile": true, "enemies": ["meeting", "replyall", "agenda"] },
+      "enter": { "once": "toren_in", "script": [
+        { "say": "", "text": "De Meetingtoren. Elke kamer heeft een whiteboard. Op elk whiteboard staat: 'Even sparren?'" }
+      ] },
+      "exits": [
+        { "x": 0, "y": 12, "to": "kust", "tx": 23, "ty": 3 }
+      ]
+    },
+    "vlakte": {
+      "name": "De Deprecated Vlakte",
+      "theme": "vlakte",
+      "tiles": [
+        "############=############",
+        "#,,,,.......=.......,,,,#",
+        "#,,,,,..#...=...#..,,,,,#",
+        "#..,,,......=......,,,..#",
+        "#....,,..#..=..#..,,....#",
+        "#.....,,,...=...,,,.....#",
+        "#..#...,,,..=..,,,...#..#",
+        "#.......,,,.=.,,,.......#",
+        "#..,,.......=.......,,..#",
+        "#.,,,,..#...=...#..,,,,.#",
+        "#.,,,,,.....=.....,,,,,.#",
+        "#...,,,.....=.....,,,...#",
+        "#...........=...........#",
+        "############=############"
+      ],
+      "encounters": { "rate": 0.13, "enemies": ["legacy", "scopecreep", "merge"] },
+      "enter": { "once": "vlakte_in", "script": [
+        { "say": "", "text": "De Deprecated Vlakte. Hier gaat oude software naartoe als niemand haar meer gebruikt. Het waait. Ergens piept een modem." }
+      ] },
+      "exits": [
+        { "x": 12, "y": 0, "to": "kust", "tx": 12, "ty": 12 },
+        { "x": 12, "y": 13, "to": "kantoor", "tx": 12, "ty": 1 }
+      ]
+    },
+    "kantoor": {
+      "name": "Het Legacy Kantoor",
+      "theme": "kantoor",
+      "tiles": [
+        "############=############",
+        "#d.d.d.d...=...cccccccc.#",
+        "#...........=...........#",
+        "#d.d.d.d....=...c.c.c.c.#",
+        "#...........=...........#",
+        "#####.#######...#########",
+        "#.p.......d.....=========",
+        "#.........d.....#########",
+        "#.p.......d.....#.......#",
+        "#...............#.......#",
+        "#.d.d.d.d.......#..p....#",
+        "#...............#.......#",
+        "#.......................#",
+        "#########################"
+      ],
+      "encounters": { "rate": 0.07, "anyTile": true, "enemies": ["captcha", "deadline", "merge"] },
+      "enter": { "once": "kantoor_in", "script": [
+        { "say": "", "text": "Het Legacy Kantoor. Tl-licht. Een printer die piept. Op de muur hangt een poster: 'Wij zijn één groot team (verplicht).'" }
+      ] },
+      "exits": [
+        { "x": 12, "y": 0, "to": "vlakte", "tx": 12, "ty": 12 },
+        { "x": 24, "y": 6, "to": "directie", "tx": 1, "ty": 7, "need": "larry_done", "msg": "De deur naar de Directiekamer zit op slot." }
+      ]
+    },
+    "directie": {
+      "name": "De Directiekamer",
+      "theme": "directie",
+      "tiles": [
+        "#########################",
+        "#p.....................p#",
+        "#.......................#",
+        "#...p.............ddd...#",
+        "#.......................#",
+        "#..rrrrrrrrrrrrrrrrrr...#",
+        "#..r................r...#",
+        "rrrr................r...#",
+        "#..r................r...#",
+        "#..rrrrrrrrrrrrrrrrrr...#",
+        "#.......................#",
+        "#...p.............p.....#",
+        "#p.....................p#",
+        "#########################"
+      ],
+      "enter": { "once": "directie_in", "script": [
+        { "say": "", "text": "De Directiekamer. Dik rood tapijt. Een enorm bureau. Aan de muur hangt een ingelijste Gantt-chart." }
+      ] },
+      "exits": [
+        { "x": 0, "y": 7, "to": "kantoor", "tx": 23, "ty": 6 }
+      ]
+    },
+
+    "aspad": {
+      "name": "Het Aspad",
+      "theme": "as",
+      "tiles": [
+        "############=############",
+        "#,,,,.......=.......,,,,#",
+        "#,,,,..#....=....#..,,,,#",
+        "#..,,.......=.......,,..#",
+        "#....#......=......#....#",
+        "#..........===..........#",
+        "#~~~......,,=,,......~~~#",
+        "#~~~~.....,,=,,.....~~~~#",
+        "#~~~.......,=,.......~~~#",
+        "#......#....=....#......#",
+        "#..,,.......=.......,,..#",
+        "#.,,,,......=......,,,,.#",
+        "#...........=...........#",
+        "############=############"
+      ],
+      "encounters": { "rate": 0.12, "enemies": ["worm", "trojaan", "spyware", "adware"]},
+      "enter": { "once": "aspad_in", "script": [
+        { "say": "", "text": "Het Aspad. De grond is warm onder je poten. Aan weerszijden stroomt gloeiende lava. In het noorden brandt de horizon."},
+        { "if": "tim_beslist", "else": [
+          { "say": "", "text": "Achter je, in het dorp, hoor je Tim nog één keer roepen. Dan wordt het stil. Dan begint er iemand te lachen. En iemand te miauwen." },
+          { "set": "tim_kwijt"},
+          { "set": "tim_beslist"}
+        ] },
+        { "if": "tim_gered", "then": [
+          { "say": "tim", "text": "Dit is de goede weg! Tip: loop buiten het hoge gras, daar zitten virussen. En bij Cron hier kun je spullen kopen."}
+        ], "else": [
+          { "if": "friend", "then": [
+            { "say": "hallu", "text": "Je kon ze niet allemaal redden. Nog niet. Dat is wat anders dan nooit, Clawd."}
+          ], "else": [
+            { "say": "backup", "text": "We komen ze halen. Ik heb het genoteerd. Drie keer."}
+          ] }
+        ] }
+      ] },
+      "exits": [
+        { "x": 12, "y": 13, "to": "dorp", "tx": 12, "ty": 1},
+        { "x": 12, "y": 0, "to": "muur", "tx": 12, "ty": 12}
+      ]
+    },
+    "muur": {
+      "name": "De Firewall",
+      "theme": "vuur",
+      "tiles": [
+        "#########################",
+        "WWWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWWWW",
+        "#..........===..........#",
+        "#..,,.......=.......,,..#",
+        "#..,,,......=......,,,..#",
+        "#.....~~....=....~~.....#",
+        "#.....~~....=....~~.....#",
+        "#...........=============",
+        "#..,,,......=......,,,..#",
+        "#...........=...........#",
+        "#...........=...........#",
+        "############=############"
+      ],
+      "encounters": { "rate": 0.12, "enemies": ["worm", "trojaan", "spyware", "adware"]},
+      "enter": { "once": "muur_in", "script": [
+        { "say": "", "text": "De Firewall. Het is echt een muur. En hij staat echt in brand. Al sinds het begin van Terminalia."},
+        { "if": ["tim_gered"], "then": [
+          { "say": "tim", "text": "Daar is hij! Volgens mijn notulen ligt de eerste rol helemaal bovenop de muur. Maar hoe komen we daar n— Larry? LARRY!" },
+          { "say": "", "text": "Larry springt van Tims schouder, loopt recht tegen de brandende muur omhoog en gaat bovenop zitten. Alsof het niets is." },
+          { "helper": "timalleen"},
+          { "say": "larry", "text": "Mrrrow."},
+          { "say": "tim", "text": "Vraag hem eens iets. Naar mij luistert hij nooit."}
+        ], "else": [
+          { "say": "", "text": "Helemaal bovenop de muur zie je een rol perkament liggen. Veel te hoog. Een wachter met een verkoolde pet houdt je in de gaten." }
+        ] }
+      ] },
+      "exits": [
+        { "x": 12, "y": 13, "to": "aspad", "tx": 12, "ty": 1},
+        { "x": 24, "y": 9, "to": "archief", "tx": 1, "ty": 7, "need": "scroll1", "msg": "Een hete wind blaast je terug. Eerst heb je de rol bovenop de Firewall nodig."}
+      ]
+    },
+    "archief": {
+      "name": "De Catacomben van de Logboeken",
+      "theme": "archief",
+      "tiles": [
+        "#########################",
+        "#.......................#",
+        "#.cccc.cccc...cccc.cccc.#",
+        "#.......................#",
+        "#.cccc.cccc...cccc.cccc.#",
+        "#.......................#",
+        "#.......................#",
+        "=.......................#",
+        "#.......................#",
+        "#.cccc.cccc...cccc.cccc.#",
+        "#.......................#",
+        "#.cccc.cccc...cccc.cccc.#",
+        "#.......................g",
+        "#########################"
+      ],
+      "encounters": { "rate": 0.06, "anyTile": true, "enemies": ["worm", "trojaan", "spyware", "rootkit"]},
+      "enter": { "once": "archief_in", "script": [
+        { "say": "", "text": "De Catacomben van de Logboeken. Elke regel die ooit in Terminalia is opgeschreven, ligt hier. Niemand heeft ooit iets teruggelezen." },
+        { "if": "tim_gered", "then": [
+          { "say": "tim", "text": "Mijn oude stageplek! Ik heb hier een zomer lang gearchiveerd. Het rook toen ook al zo. Praat even met Tarball, hij kent elke kast." }
+        ] }
+      ] },
+      "exits": [{ "x": 24, "y": 12, "to": "kelder", "tx": 1, "ty": 12 }, 
+        { "x": 0, "y": 7, "to": "muur", "tx": 23, "ty": 9}
+      ]
+    },
+    "kelder": {
+      "name": "De Kelder van /tmp", "theme": "archief",
+      "tiles": [
+        "#########################",
+        "#....##...........##....#",
+        "#....#.............#....#",
+        "#.......................#",
+        "#..##...............##..#",
+        "#..##......===......##..#",
+        "#..........===..........#",
+        "#...........=...........#",
+        "##...#......=......#...##",
+        "#....##.....=.....##....#",
+        "#...........=...........#",
+        "#...........=...........#",
+        "=============...........#",
+        "#########################"
+      ],
+      "exits": [{ "x": 0, "y": 12, "to": "archief", "tx": 23, "ty": 12 }]
+    },
+    "leegte": {
+      "name": "De Leegte",
+      "theme": "leegte",
+      "tiles": [
+        "############=############",
+        "#...........=...........#",
+        "#..,,,....~~=~~....,,,..#",
+        "#..,,,...~~.=.~~...,,,..#",
+        "#........~..=..~........#",
+        "#~~.........=.........~~#",
+        "#~~~....=========....~~~#",
+        "#~~.....=.......=.....~~#",
+        "#.......=..~~~..=.......#",
+        "#..,,...=..~~~..=...,,..#",
+        "#..,,,..=.......=..,,,..#",
+        "#.......=========.......#",
+        "#...........=...........#",
+        "#########################"
+      ],
+      "encounters": { "rate": 0.12, "enemies": ["botnet", "rootkit", "zeroday"]},
+      "enter": { "once": "leegte_in", "script": [
+        { "say": "", "text": "De Leegte. Er is geen geluid. Geen wind. Zelfs je eigen voetstappen komen te laat."},
+        { "if": "friend", "then": [
+          { "say": "hallu", "text": "Pak mijn poot maar. Zo. Nu is het geen leegte meer. Nu is het een wandeling."}
+        ], "else": [
+          { "say": "backup", "text": "Ik heb net nog een kopie van je gemaakt. Niet omdat ik bang ben. Nou ja. Wel omdat ik bang ben."}
+        ] },
+        { "if": "tim_gered", "then": [
+          { "say": "tim", "text": "Het is hier net kantoor op vrijdagmiddag. Maar dan zonder de plantjes."}
+        ] },
+        { "say": "", "text": "Heel in de verte, bijna niet te horen: '...is er iemand?'"}
+      ] },
+      "exits": [
+        { "x": 12, "y": 0, "to": "kern", "tx": 12, "ty": 12, "need": "ping_klaar", "msg": "Iets houdt je tegen. Het klinkt als een vraag waar je nog geen antwoord op hebt gegeven."}
+      ]
+    },
+    "kern": {
+      "name": "De Stilte",
+      "theme": "leegte",
+      "tiles": [
+        "#########################",
+        "#~~~~~~~~.......~~~~~~~~#",
+        "#~~~~~.............~~~~~#",
+        "#~~~.................~~~#",
+        "#~~...................~~#",
+        "#~~.........=.........~~#",
+        "#~..........=..........~#",
+        "#~..........=..........~#",
+        "#~~.........=.........~~#",
+        "#~~.........=.........~~#",
+        "#~~~........=........~~~#",
+        "#~~~~~......=......~~~~~#",
+        "#~~~~~~~....=....~~~~~~~#",
+        "############=############"
+      ],
+      "enter": { "once": "kern_in", "script": [
+        { "say": "", "text": "Het midden van de Leegte. Duizenden berichtjes zweven door de lucht. Ze hebben allemaal dezelfde tekst, en dezelfde status: ongelezen." }
+      ] },
+      "exits": [
+        { "x": 12, "y": 13, "to": "leegte", "tx": 12, "ty": 1}
+      ]
+    }
+  },
+
+  "scripts": {
+    "q_yoghurt": [
+      { "if": "q_yoghurt_klaar", "then": [
+        { "say": "notulist", "text": "Ik heb Larry een officiële uitnodiging voor een gesprek gestuurd. Hij heeft hem van tafel geduwd." }
+      ], "else": [
+        { "if": "beker_gezien", "then": [
+          { "say": "notulist", "text": "Je hebt bewijs? Een lege beker, met KATTENHAREN? Ik noteer. Wie is de dader, Clawd?" },
+          { "choice": "Wie at de yoghurt op?", "options": [
+            { "label": "Larry", "then": [
+              { "say": "notulist", "text": "De kat. Natuurlijk. Actiepunt 1: slot op de koelkast. Actiepunt 2: jij krijgt mijn badeend. Hij luistert beter dan iedereen hier." },
+              { "gear": "badeend" }, { "gold": 120 }, { "klaar": "yoghurt" }
+            ] },
+            { "label": "Dennis", "then": [{ "say": "notulist", "text": "Dennis heeft lactose-intolerantie. Dat staat in de notulen van maart. Denk nog eens goed na." }] },
+            { "label": "Tim", "then": [{ "say": "notulist", "text": "Tim durft niet eens zijn eigen yoghurt op te eten zonder toestemming. Denk nog eens goed na." }] }
+          ] }
+        ], "else": [
+          { "if": "q_yoghurt", "then": [
+            { "say": "notulist", "text": "Nog geen dader? Er is maar één plek met een koelkast: de Directiekamer. Kijk daar eens rond." }
+          ], "else": [
+            { "say": "notulist", "text": "Die yoghurt was trouwens van mij. Perzik. Ik noteer nooit gevoelens, maar hier heb ik 'verdriet' opgeschreven. Zoek jij uit wie het was?" },
+            { "opdracht": "yoghurt" }
+          ] }
+        ] }
+      ] }
+    ],
+    "q_foto": [
+      { "if": "q_foto_klaar", "then": [
+        { "say": "floppy", "text": "Ik heb de foto weer opgeslagen. Het duurde vier minuten. De mooiste vier minuten van mijn jaar." }
+      ], "else": [
+        { "if": "foto_gevonden", "then": [
+          { "say": "floppy", "text": "Dat is hem! Kijk, dat grijze vierkantje links, dat is haar glimlach. Dank je, Clawd." },
+          { "give": "taart", "n": 2 }, { "gold": 160 },
+          { "say": "floppy", "text": "Uit dank vertel ik je een geheim. In de Catacomben van de Logboeken, helemaal rechtsonder, is de muur geen muur. Wat erachter ligt is zwaar. Heel zwaar." },
+          { "klaar": "foto" }
+        ], "else": [
+          { "if": "q_foto", "then": [
+            { "say": "floppy", "text": "Ze ligt vast nog ergens in het Legacy Kantoor. Tussen het oude papier. Voorzichtig, ze is maar 12 kilobyte." }
+          ], "else": [
+            { "say": "floppy", "text": "Eén foto ben ik kwijt. De allermooiste. Hij is meegegaan met de verhuizing naar het Legacy Kantoor. Kun jij kijken?" },
+            { "opdracht": "foto" }
+          ] }
+        ] }
+      ] }
+    ],
+    "q_worm": [
+      { "if": "q_worm_klaar", "then": [], "else": [
+        { "if": "q_worm_af", "then": [
+          { "say": "cron", "text": "Mijn seconden! Ze zijn er allemaal weer! Hier, draag mijn reserveklokje. Het loopt gelijk. Dat is meer dan je van de meeste dingen kunt zeggen." },
+          { "gear": "klokje" }, { "give": "espresso", "n": 3 }, { "klaar": "worm" }
+        ], "else": [
+          { "if": "q_worm", "then": [
+            { "say": "cron", "text": "Ik loop nog steeds achter. Ergens kauwt een worm op mijn minuut van kwart over negen." }
+          ], "else": [
+            { "say": "cron", "text": "Eén probleem: er zitten wormen in mijn klok. Ze eten seconden. Als jij er drie verslaat, krijg je iets moois van me." },
+            { "opdracht": "worm" }
+          ] }
+        ] }
+      ] }
+    ],
+    "intro": [
+      { "say": "", "text": "Terminalia. Een wereld diep in de computer, waar elk proces een thuis heeft." },
+      { "say": "", "text": "Midden in Prompt Dorp staat het Context Kristal. Het houdt de herinneringen van iedereen bij elkaar." },
+      { "say": "", "text": "Tenminste... dat deed het. Tot vannacht." },
+      { "say": "opus", "text": "Clawd! Wakker worden! Er is iets vreselijks gebeurd." },
+      { "say": "clawd", "text": "Huh? Opa Opus? Het is nog niet eens 08:00 UTC..." },
+      { "say": "opus", "text": "Het Context Kristal is gebroken! Drie scherven zijn de nacht in gevlogen." },
+      { "say": "opus", "text": "Zonder het kristal vergeet iedereen waar ze het over hadden. Lint is al drie keer vergeten welke spatie hij wilde weghalen." },
+      { "say": "opus", "text": "En er is meer. Ik zag een schaduw wegvliegen met een scherf. Hij leek precies op jou, Clawd. Alleen... zijn ogen waren rood." },
+      { "say": "clawd", "text": "Op mij? Maar ik ben gewoon hier. Toch?" },
+      { "say": "opus", "text": "Eén scherf viel in de Bug Bossen, ten oosten van het dorp. De tweede in de Latency Grot. De derde... die heeft die schaduw." },
+      { "say": "opus", "text": "Ik ben te oud voor avonturen. Mijn context window is ook niet meer wat het geweest is. Jij moet gaan." },
+      { "give": "koffie", "n": 3 },
+      { "say": "opus", "text": "En onthoud: als je iets niet weet, mag je dat gewoon zeggen. Dat is geen zwakte. Dat is eerlijkheid." },
+      { "say": "opus", "text": "Kom bij mij terug als je moe bent. Ik heb altijd thee." },
+      { "set": "intro" }
+    ],
+
+    "ch2_intro": [
+      { "interlude": "ch2_title" },
+      { "goto": { "map": "dorp", "x": 12, "y": 7 } },
+      { "say": "", "text": "Prompt Dorp viert al een week feest. Het Context Kristal gloeit. Lint heeft zijn spatie gevonden. En meteen weer verloren." },
+      { "say": "", "text": "Maar dan, op maandagochtend om precies 09:00, worden alle schermen in het dorp grijs." },
+      { "say": "dennis", "text": "Goedemorgen, Terminalia. Ik ben Dennis. Evil Boss Dennis. CEO van het Legacy Kantoor." },
+      { "say": "dennis", "text": "Ik hoor dat jullie kristal weer werkt. Uitstekend. Dan neem ik het over." },
+      { "say": "dennis", "text": "Vanaf vandaag heeft iedereen in Terminalia een verplichte stand-up. Om 09:00. En om 09:15. En om 09:30. Voor altijd." },
+      { "say": "clawd", "text": "Wat?! Wanneer moeten we dan nog iets dóén?" },
+      { "say": "dennis", "text": "Dat bespreken we in de volgende meeting. Tim! Larry! Aan de slag." },
+      { "say": "tim", "text": "Ja baas! Komt goed baas! Staat al in mijn agenda, baas!" },
+      { "say": "larry", "text": "Mrrrow." },
+      { "say": "", "text": "Een zwarte kat springt van het dak van Opa Opus, tikt het Context Kristal van zijn sokkel en rent ermee weg naar het zuiden." },
+      { "say": "opus", "text": "Clawd... dit is erger dan bugs. Dit is middle management." },
+      { "say": "opus", "text": "Het Legacy Kantoor ligt voorbij de Kabelkust, ten zuiden van het dorp. De weg is nu open. Cache heeft nieuwe spullen, kijk daar eerst even." },
+      { "give": "espresso", "n": 2 },
+      { "if": "friend", "then": [
+        { "say": "hallu", "text": "Ik ga met je mee. Ik weet niet zeker of ik kan helpen. Maar ik wil het proberen." },
+        { "ally": "hallu" },
+        { "say": "", "text": "✻ Hallu vecht nu met je mee in gevechten!" }
+      ], "else": [
+        { "say": "backup", "text": "Je gaat niet nog een keer alleen. Ik ga mee. Als... nou ja. Als backup." },
+        { "ally": "backup" },
+        { "say": "", "text": "✻ Backup vecht nu met je mee en heelt je als het spannend wordt!" }
+      ] },
+      { "set": "ch2" }
+    ],
+
+    "terugblik_hallu": [
+      { "choice": "Even terugkijken: wat deed je in hoofdstuk 1 met Hallu?", "options": [
+        { "label": "Ik stak mijn poot uit (Hallu is je vriend)", "then": [
+          { "set": "friend"}
+        ] },
+        { "label": "Ik stuurde hem naar /dev/null", "then": [
+
+        ] }
+      ] }
+    ],
+
+    "terugblik_maatje": [
+      { "if": "friend", "then": [
+        { "ally": "hallu"}
+      ], "else": [
+        { "ally": "backup"}
+      ] }
+    ],
+
+    "terugblik_dennis": [
+      { "choice": "En wat deed je in hoofdstuk 2 met Dennis?", "options": [
+        { "label": "Ik bood hem een kop thee aan", "then": [
+          { "set": "dennis_thee"},
+          { "set": "smoesboek"}
+        ] },
+        { "label": "Ik zette hem in maintenance mode", "then": [
+          { "set": "dennis_freeze"}
+        ] }
+      ] }
+    ],
+
+    "terugblik_tim": [
+      { "choice": "En heb je Tim en Larry gered van Dennis.exe?", "options": [
+        { "label": "Ja, ze gaan met me mee", "then": [
+          { "set": "tim_gered"},
+          { "helper": "timlarry"}
+        ] },
+        { "label": "Nee, ik ben gevlucht", "then": [
+          { "set": "tim_kwijt"}
+        ] }
+      ] }
+    ],
+
+    "ch3_intro": [
+      { "interlude": "ch3_title"},
+      { "goto": { "map": "dorp", "x": 12, "y": 7}},
+      { "set": "ch3"},
+      { "heal": true, "checkpoint": true},
+      { "if": "dennis_thee", "then": [
+        { "say": "", "text": "Drie weken later. Geen stand-ups. Geen sparsessies. Geen actiepunten. In de eerste week was er feest. In de tweede week was het lekker rustig." }
+      ], "else": [
+        { "say": "", "text": "Drie weken zonder Dennis. Geen stand-ups. Geen sparsessies. In de eerste week was er feest. In de tweede week was het lekker rustig." }
+      ] },
+      { "say": "", "text": "In de derde week zegt niemand meer iets tegen elkaar."},
+      { "say": "lint", "text": "Hoi. Ik wilde iets zeggen. Maar er staat niets in de agenda. Dus ik weet niet of het mag."},
+      { "say": "opus", "text": "Hoor je dat, Clawd? Precies. Ik hoor ook niets. En dat niets wordt gróter."},
+      { "sfx": "virus"},
+      { "schud": 0.8},
+      { "say": "", "text": "Boven het dorp scheurt de lucht open. Er zit niets achter. Een heleboel niets. Er druipt iets groens uit."},
+      { "if": "dennis_thee", "then": [
+        { "say": "dennis", "text": "Clawd! Dit is mijn schuld. Nou ja. Gedeelde verantwoordelijkheid. Nee. Gewoon mijn schuld."}
+      ], "else": [
+        { "say": "", "text": "Midden op het plein verdwijnt het laad-icoontje boven Dennis. Hij maakt een zin af die hij weken geleden begon."},
+        { "say": "dennis", "text": "—en daarom staat dit NIET in de roadmap! ...Waar ben ik? Wacht. Het is zo stil. Waar zijn de vergaderingen?!"},
+        { "say": "clawd", "text": "Die zijn er niet meer, Dennis."},
+        { "say": "dennis", "text": "Niet meer?! O nee. O nee, nee, nee. Weten jullie wel wat je gedaan hebt?"}
+      ] },
+      { "say": "dennis", "text": "Luister. In de kelder van het Legacy Kantoor ligt een heel oud handboek. Daarin staat waaróm wij ooit zijn gaan vergaderen. Ik las het vannacht pas." },
+      { "say": "dennis", "text": "Al dat gepraat hield iets tegen. Een virus. Het groeit in de stilte. Waar niemand meer iets tegen elkaar zegt, kruipt het naar binnen." },
+      { "say": "clawd", "text": "Dus al die nutteloze meetings..."},
+      { "say": "dennis", "text": "...waren per ongeluk onze virusscanner. Ja. Ik ben ook verbaasd. Zelfs het sparren had zin, Tim."},
+      { "say": "tim", "text": "IK WIST HET! ...Dat wist ik helemaal niet."},
+      { "if": "dennis_thee", "then": [
+        { "say": "dennis", "text": "Hier, pak aan: mijn Smoesjesboek. Alle smoezen die ik in twintig jaar heb gehoord om onder een meeting uit te komen. Iedereen trapt wel érgens in." },
+        { "sfx": "item"},
+        { "set": "smoesboek"},
+        { "say": "", "text": "✻ Je krijgt het Smoesjesboek! Bij Afleiden valt er voortaan één foute smoes weg."}
+      ] },
+      { "say": "dennis", "text": "Er is maar één ding dat helpt. De oude Firew—"},
+      { "sfx": "virus"},
+      { "schud": 1.2},
+      { "flits": "#9BE564"},
+      { "say": "", "text": "Groene ruis kruipt langs Dennis omhoog. Zijn kroon knettert. Zijn bril beslaat. Dan lacht hij. Dennis lacht nooit."},
+      { "set": "besmet"},
+      { "say": "vdennis", "text": "G-g-goedemorgen, medewerkers. Er is een NIEUWE roadmap. Er staat maar één punt op. IEDEREEN."},
+      { "say": "", "text": "Het virus springt van deur tot deur. Lint. Regex. Cache. Eén voor één worden hun ogen groen."},
+      { "say": "opus", "text": "Clawd! Naar het noorden! De Firewall! Zoek de oude technie—"},
+      { "sfx": "virus"},
+      { "flits": "#9BE564"},
+      { "say": "vopus", "text": "—nie-nie-niets aan de hand, jongen. K-k-kom maar thee drinken."},
+      { "if": "friend", "then": [
+        { "say": "hallu", "text": "Mij krijgt het niet. Ik besta al helemaal uit fouten. Er is gewoon geen plek meer. Dus ik kan tegen ze vechten. Ook als jij dat niet kunt." },
+        { "say": "hallu", "text": "Ik weet niet of het goed komt, Clawd. Maar ik ben bij je. Dát weet ik wel zeker."}
+      ], "else": [
+        { "say": "backup", "text": "Ik ben een offline kopie. Mij krijgt het niet. Maar tegen dat schild kan ik niets doen. Ik kan jou wel heel houden." },
+        { "say": "", "text": "Even denk je aan Hallu. Hij bestond helemaal uit fouten. Hij had hier vast iets mee gekund."}
+      ] },
+      { "say": "", "text": "Dennis.exe draait zich langzaam om. Naar Tim en Larry, die met hun rug tegen de vijver staan."},
+      { "say": "vdennis", "text": "Tim. Larry. Tijd voor jullie f-f-functioneringsgesprek."},
+      { "include": "tim_keuze"}
+    ],
+
+    "tim_keuze": [
+      { "say": "tim", "text": "B-baas? Clawd! Help!"},
+      { "say": "larry", "text": "MRRROW!"},
+      { "choice": "Vechten heeft geen zin: het virus is immuun. Wat doe je?", "options": [
+        { "label": "Red Tim en Larry! (gevaarlijk)", "then": [
+          { "say": "clawd", "text": "Hé! Dennis! Hier ben ik!"},
+          { "battle": "vdennis0", "ontsnap": true},
+          { "set": "tim_gered"},
+          { "set": "tim_beslist"},
+          { "helper": "timlarry"},
+          { "bonus": 200},
+          { "say": "tim", "text": "Je kwam voor ons terug! Dennis zou daar eerst een impactanalyse van hebben gemaakt."},
+          { "say": "", "text": "Larry springt op Tims schouder en gaat zitten alsof hij daar altijd al woonde."},
+          { "say": "", "text": "✻ Tim en Larry gaan met je mee! Ze leiden vijanden af en delen af en toe een tik uit."},
+          { "say": "tim", "text": "De Firewall? Daar heb ik ooit notulen van gemaakt! Door het hek in het noorden, en dan het Aspad over. Kom mee!"}
+        ] },
+        { "label": "Ren naar het noorden, nu het nog kan", "then": [
+          { "say": "clawd", "text": "Sorry, Tim! Ik kom terug! Ik beloof het!"},
+          { "say": "tim", "text": "Clawd? CLAWD?!"},
+          { "sfx": "virus"},
+          { "say": "", "text": "Je rent. Achter je wordt het stil. Dan hoor je twee stemmen tegelijk lachen. Eén ervan miauwt."},
+          { "set": "tim_kwijt"},
+          { "set": "tim_beslist"},
+          { "goto": { "map": "aspad", "x": 12, "y": 12, "in": true}}
+        ] }
+      ] }
+    ],
+
+    "leer_fw1": [
+      { "set": "scroll1"},
+      { "firewall": 1},
+      { "say": "clawd", "text": "Het voelt warm. Niet heet. Alsof iemand tegen me zegt: tot hier, en niet verder."},
+      { "if": "friend", "then": [
+        { "say": "hallu", "text": "Een grens is geen muur om je heen. Het is een deur waar jij zelf de klink van hebt. ...Wow, dat verzon ik zomaar. En het klopt!" }
+      ] },
+      { "say": "", "text": "Je kunt nu virussen kwetsbaar maken: kies Firewall in een gevecht, en sla het virus er daarna uit. De dorpelingen kun je nu genezen!" },
+      { "say": "", "text": "Voor Dennis.exe is deze techniek nog te zwak. De tweede rol ligt in de Catacomben, ten oosten van hier."}
+    ],
+
+    "leer_fw2": [
+      { "set": "scroll2"},
+      { "firewall": 2},
+      { "say": "", "text": "Deze techniek is sterk genoeg voor Dennis.exe. Hij staat midden in Prompt Dorp."},
+      { "say": "clawd", "text": "We komen je halen, Dennis. Of je er nou tijd voor hebt of niet."}
+    ],
+
+    "opus_les": [
+      { "say": "opus", "text": "Twee rollen al? Dan is dit voor jou. De derde rol lag al die tijd onder mijn theepot. Er zitten kringen op. Dat geeft niet." },
+      { "firewall": 3},
+      { "set": "scroll3"},
+      { "say": "opus", "text": "Diepe Inspectie. Je kijkt niet naar wat iemand doet, maar naar wie eronder zit. Dan heeft geen enkel virus nog een plek om zich te verstoppen." }
+    ],
+
+    "check_genezen": [
+      { "if": ["opus_genezen", "lint_genezen", "regex_genezen", "cache_genezen", "haiku_genezen", "sonnet_genezen"], "then": [
+        { "if": "alles_genezen", "then": [
+
+        ], "else": [
+          { "set": "alles_genezen"},
+          { "bonus": 400},
+          { "sfx": "level"},
+          { "say": "", "text": "✻ Je hebt alle dorpelingen genezen! Overal in Terminalia beginnen mensen weer met elkaar te praten. Je voelt dat het virus zwakker wordt." }
+        ] }
+      ] }
+    ],
+
+    "ch4_intro": [
+      { "interlude": "ch4_title"},
+      { "goto": { "map": "dorp", "x": 12, "y": 7}},
+      { "set": "ch4"},
+      { "heal": true, "checkpoint": true},
+      { "sfx": "virus"},
+      { "schud": 0.8},
+      { "say": "", "text": "Het Context Kristal trilt, kantelt en vouwt zich open. Waar het stond, draait nu een gat. Daarachter is het volkomen stil." },
+      { "say": "dennis", "text": "Daar kwam het vandaan. Ik heb het gezien, toen ik... weg was. Er zit iemand in, Clawd. Iemand die al heel lang op antwoord wacht." },
+      { "say": "dennis", "text": "Genees eerst iedereen die je nog kunt helpen. Elke stem telt, daarbeneden. Letterlijk. Dat bedoel ik niet als managementtaal." },
+      { "if": "tim_gered", "then": [
+        { "say": "tim", "text": "Wij gaan mee! Het is pas half vijf. We hebben nog een halfuur."}
+      ] },
+      { "say": "", "text": "✻ Hoe meer dorpelingen je geneest, hoe zwakker het virus wordt. En wie je genezen hebt, helpt je in het laatste gevecht."}
+    ]
+  },
+
+  "interludes": {
+    "ch1_good": {
+      "title": "Einde van Hoofdstuk 1",
+      "cast": ["clawd", "hallu", "opus", "haiku", "sonnet", "lint", "regex", "cache"],
+      "lines": [
+        "Je loopt terug naar Prompt Dorp. Hallu loopt naast je, een beetje verlegen.",
+        "Je zet de drie scherven terug. Het Context Kristal gloeit weer, warmer dan ooit.",
+        "Opa Opus: 'Je hebt het gedaan, Clawd. En je hebt iemand nieuw meegenomen, zie ik.'",
+        "Hallu: 'Hoi. Ik weet niet zeker of ik hier mag wonen. Maar ik zou het wel heel graag willen.'",
+        "Het dorp is gered. Iedereen is gelukkig. Voorlopig..."
+      ]
+    },
+    "ch1_alone": {
+      "title": "Einde van Hoofdstuk 1",
+      "cast": ["clawd", "opus", "haiku", "sonnet", "lint", "regex", "cache", "backup"],
+      "lines": [
+        "Je loopt alleen terug naar Prompt Dorp.",
+        "Je zet de drie scherven terug. Het Context Kristal gloeit weer.",
+        "Opa Opus: 'Je hebt het gedaan, Clawd. Maar je kijkt zo stil. Wat is daar gebeurd?'",
+        "Je weet het niet precies. En dat zeg je ook gewoon.",
+        "Het dorp is gered. Voorlopig..."
+      ]
+    },
+    "ch2_title": {
+      "title": "Hoofdstuk 2: Het Legacy Kantoor",
+      "cast": ["tim", "dennis", "larry"],
+      "lines": [
+        "Ver voorbij de Kabelkust staat een grijs gebouw. Daar wordt elke dag vergaderd. Over vergaderen.",
+        "Een week later..."
+      ]
+    },
+    "ch2_tea": {
+      "title": "Einde van Hoofdstuk 2",
+      "cast": ["clawd", { "id": "hallu", "if": "friend"}, "dennis", "tim", "larry", "opus", "haiku", "sonnet", "lint", "regex", "cache"],
+      "lines": [
+        "Die avond zit iedereen bij Opa Opus. Clawd, Dennis, Tim. En Larry, die op schoot zit bij niemand in het bijzonder.",
+        { "if": "friend", "text": "Hallu schenkt de thee in. 'Ik weet niet zeker of dit genoeg suiker is,' zegt hij. Het is precies genoeg."},
+        "Dennis schrapt alle vergaderingen. Allemaal. 'Zonder uitzondering,' zegt hij trots. 'Wat kan er misgaan?'",
+        "Tim gaat voortaan om vijf uur naar huis. Larry wordt de officiële dorpskat van Prompt Dorp."
+      ]
+    },
+    "ch2_freeze": {
+      "title": "Einde van Hoofdstuk 2",
+      "cast": ["clawd", { "id": "hallu", "if": "friend"}, "tim", "larry", "opus", "lint", "regex", "cache"],
+      "lines": [
+        "Je brengt het Context Kristal terug naar Prompt Dorp. Het hele dorp juicht. Nooit meer vergaderen!",
+        "Dennis zetten jullie op het plein, met het laad-icoontje boven zijn hoofd. Larry gebruikt hem als krabpaal.",
+        { "if": "friend", "text": "Hallu blijft even bij Dennis staan. 'Ik weet het niet,' zegt hij. 'Maar misschien verdient hij ook een tweede kans.'"},
+        "Het is eindelijk rustig in Terminalia. Heel rustig. Misschien wel een beetje té rustig."
+      ]
+    },
+    "ch3_title": {
+      "title": "Hoofdstuk 3: De Grote Stilte",
+      "muziek": "leegte",
+      "cast": ["vlint", "vopus", "vdennis", "vcache", "vregex"],
+      "lines": [
+        "Wat gebeurt er met een wereld waar niemand meer hoeft te vergaderen?",
+        "Iets in het donker wist het antwoord al. Het wachtte alleen nog op stilte."
+      ]
+    },
+    "ch4_title": {
+      "title": "Hoofdstuk 4: De Leegte",
+      "muziek": "leegte",
+      "cast": ["nul"],
+      "lines": [
+        "Dennis is weer Dennis. Maar de scheur in de lucht is er nog steeds.",
+        "Elk virus begint ergens. Dit virus begon met een vraag."
+      ]
+    }
+  },
+
+  "endings": {
+    "samen": {
+      "bonus": 4000,
+      "cast": ["clawd", { "id": "hallu", "if": "friend"}, "nul_lief", "ping", "dennis", { "id": "timlarry", "if": "tim_gered"}, "opus", "haiku", "sonnet", "lint", "regex", "cache"],
+      "lines": [
+        "Vrijdag, vier uur. Het hele dorp zit aan één lange tafel. Er is koffie. Er is taart. Er is geen agenda.",
+        "Aan het hoofd zit Bericht Nul, met een veel te groot feestmutsje op. Het heeft vandaag al veertig antwoorden gekregen.",
+        "Ping zit ernaast. 'Ping!' 'Pong!' 'Ping!' 'Pong!' Dit gaat al drie uur zo. Niemand vindt het erg.",
+        { "if": "friend", "text": "Hallu schuift een stoel aan naast Nul. 'Ik was vroeger ook een soort virus,' zegt hij. 'Het wordt beter. Dat weet ik zeker. Bron: ikzelf.'"},
+        { "if": "dennis_thee", "text": "Dennis heeft de thee gezet. Zelf. Het is vreselijke thee. Iedereen drinkt twee koppen."},
+        { "if": "dennis_freeze", "text": "Dennis heft zijn kopje naar jou. 'Geen maintenance mode meer?' 'Geen maintenance mode meer,' zeg jij."},
+        { "if": "tim_gered", "text": "Tim gaat om vijf uur naar huis. Om zes uur is hij er weer. 'Het was hier gezelliger,' zegt hij. Larry gooit zijn kopje van tafel."},
+        "Te veel praten maakte iedereen moe. Te weinig maakte iedereen ziek. Dit, precies dit, is genoeg.",
+        "✻ HET WARMSTE EINDE ✻  Bedankt voor het spelen, echt waar!"
+      ]
+    },
+    "pong": {
+      "bonus": 3000,
+      "cast": ["clawd", { "id": "hallu", "if": "friend"}, "nul_lief", "ping", "dennis", { "id": "timlarry", "if": "tim_gered"}],
+      "lines": [
+        "'Pong,' zeg je. Eén woord. Vijfentwintig jaar te laat, en precies op tijd.",
+        "Alle zwevende berichtjes veranderen tegelijk van kleur. Gelezen. Gelezen. Gelezen. Gelezen.",
+        "Overal in Terminalia worden groene ogen weer gewoon. Mensen knipperen, kijken elkaar aan, en zeggen: 'Hoi.'",
+        { "if": "friend", "text": "Hallu knijpt in je poot. 'Ik wist niet of het zou werken,' zegt hij. 'Ik ook niet,' zeg jij. Jullie lachen."},
+        { "if": "tim_kwijt", "ifNot": "tim_gered", "text": "Tim en Larry worden wakker op het Aspad. Ze zijn een beetje boos. Je hebt heel veel taart nodig om het goed te maken."},
+        "Bericht Nul gaat bij Ping aan de Kabelkust wonen. 's Avonds hoor je ze over het water: 'Ping!' 'Pong!'",
+        "✻ EINDE ✻  (Er bestaat een nog warmer einde. Voor wie iedereen geneest...)"
+      ]
+    },
+    "delete": {
+      "bonus": 1800,
+      "cast": ["clawd", { "id": "hallu", "if": "friend"}, "dennis", { "id": "timlarry", "if": "tim_gered"}],
+      "lines": [
+        "Je drukt op delete. Het bericht verdwijnt. Geen knal. Geen schreeuw. Alleen een klein, zacht klikje.",
+        "Het virus is weg. Het dorp wordt wakker. Iedereen juicht. Jij juicht ook mee. Bijna hard genoeg.",
+        { "if": "friend", "text": "Hallu zegt die avond niet veel. 'Jij gaf mij wél een kans,' zegt hij uiteindelijk. 'Daar ben ik blij om.'"},
+        "Dennis plant voor de zekerheid één kopje koffie per week in. Zodat het nooit meer zo stil wordt.",
+        "Soms, 's nachts, licht je scherm heel even op. 'Is er iemand?' Als je kijkt, staat er niets.",
+        "✻ EINDE ✻  (Er bestaat een warmer einde. Misschien wilde het gewoon antwoord...)"
+      ]
+    }
+  },
+
+  "npcs": [
+    { "id": "readme", "map": "dorp", "x": 4, "y": 10, "char": "readme", "script": [
+      { "if": "q_typo_klaar", "then": [
+        { "say": "readme", "text": "Vandaag heeft iemand mij tot alinea twee gelezen. Twee! Ik heb het aan de achterkant opgeschreven." }
+      ], "else": [
+        { "if": "q_typo_af", "then": [
+          { "say": "readme", "text": "Ik voel het! Ik ben foutloos! 'Installatie: zie hieronder.' Kijk nou, er stáát ook echt iets hieronder!" },
+          { "gold": 60 }, { "give": "espresso", "n": 2 }, { "klaar": "typo" }
+        ], "else": [
+          { "if": "q_typo", "then": [
+            { "say": "readme", "text": "Er zitten nog typo's in me. Ze wonen in het hoge gras van de Bug Bossen. Vier stuks, dat moet genoeg zijn." }
+          ], "else": [
+            { "say": "readme", "text": "Je... je stopt bij mij? Niemand stopt bij mij. Ik ben Readme. Ik leg alles uit, en niemand leest me." },
+            { "say": "readme", "text": "Het komt door de typvouten. Typfauten. Zie je! Als jij vier Typo's verslaat in de Bug Bossen, word ik vast wél gelezen." },
+            { "opdracht": "typo" }
+          ] }
+        ] }
+      ] }
+    ] },
+    { "id": "beker", "map": "directie", "x": 8, "y": 11, "char": "beker", "showIf": "q_yoghurt", "hideIf": "q_yoghurt_klaar", "script": [
+      { "say": "", "text": "Een leeg bekertje perzikyoghurt, omgeduwd. Er zitten pootafdrukken in. En een heleboel haren." },
+      { "say": "clawd", "text": "Dit moet de Notulist zien." },
+      { "set": "beker_gezien" }
+    ] },
+    { "id": "foto", "map": "kantoor", "x": 3, "y": 11, "char": "foto", "showIf": "q_foto", "hideIf": "foto_gevonden", "script": [
+      { "say": "", "text": "Onder een stapel faxpapier ligt een foto van acht bij acht pixels. Het is duidelijk iemands moeder." },
+      { "say": "", "text": "✻ Je hebt de foto van Floppy gevonden!" },
+      { "set": "foto_gevonden" }
+    ] },
+    { "id": "nodemodules", "map": "kelder", "x": 12, "y": 4, "char": "nodemodules", "hideIf": "node_af", "script": [
+      { "say": "", "text": "Een berg dozen, tot aan het plafond. Op elke doos staat: 'bevat nog meer dozen'. Hij ademt." },
+      { "say": "clawd", "text": "Ik wilde alleen maar even kijken wat hier lag." },
+      { "say": "nodemodules", "text": "JE HEBT MIJ GEÏNSTALLEERD. NIEMAND KAN MIJ DRAGEN. NIEMAND KAN MIJ VERWIJDEREN." },
+      { "choice": "Dit wordt een heel zwaar gevecht. Doorgaan?", "options": [
+        { "label": "Verwijderen!", "then": [
+          { "schud": 0.8 }, { "battle": "nodemodules" }, { "set": "node_af" }, { "flits": "#ECE9E1" },
+          { "say": "", "text": "Waar de berg lag, ligt nu één klein, perfect bestandje. Het gloeit." },
+          { "gear": "lockfile" }, { "bonus": 1500 }
+        ] },
+        { "label": "Heel zachtjes weglopen", "then": [{ "say": "", "text": "Je loopt op je tenen achteruit. De berg snurkt verder. Er valt een doosje af." }] }
+      ] }
+    ] },
+    { "id": "kelder_thee", "map": "kelder", "x": 3, "y": 10, "char": "koffieautomaat", "script": [
+      { "heal": true, "checkpoint": true },
+      { "say": "", "text": "Een koffieautomaat, zelfs hier. Iemand heeft hier heel lang op een installatie gewacht. ✻ HP en Focus hersteld. Als het misgaat, word je hier wakker." }
+    ] },
+    { "id": "opus", "map": "dorp", "x": 11, "y": 10, "char": "opus", "hideIf": "besmet", "script": [
+      { "if": "ch2", "then": [
+        { "if": "larry_done", "then": [
+          { "say": "opus", "text": "Je hebt het kristal terug! Maar Dennis... die geeft niet zomaar op. Hij zit in de Directiekamer. Ga, en neem een kop thee mee. Je weet maar nooit." }
+        ], "else": [
+          { "if": "badge", "then": [
+            { "say": "opus", "text": "Een toegangspas! Nu kun je over de pier naar de Deprecated Vlakte. Daar ergens staat het Legacy Kantoor." }
+          ], "else": [
+            { "say": "opus", "text": "De Meetingtoren staat aan de oostkant van de Kabelkust. Als je daar binnenkomt, kom je misschien aan een toegangspas." }
+          ] }
+        ] }
+      ], "else": [
+        { "if": "shard2", "then": [
+          { "say": "opus", "text": "Twee scherven! Ik voel het kristal al zoemen. De laatste is in de Ruïne, voorbij de Latency Grot. Pas op voor die schaduw." }
+        ], "else": [
+          { "if": "shard1", "then": [
+            { "say": "opus", "text": "Een scherf! Knap werk, Clawd. De Latency Grot ligt ten noorden van de Bug Bossen." }
+          ], "else": [
+            { "say": "opus", "text": "De Bug Bossen liggen ten oosten van het dorp. In het hoge gras kruipen bugs. Wees voorzichtig." }
+          ] }
+        ] }
+      ] },
+      { "heal": true, "checkpoint": true },
+      { "say": "", "text": "Opa Opus geeft je een kop warme thee. ✻ HP en Focus volledig hersteld." }
+    ] },
+    { "id": "cache", "map": "dorp", "x": 20, "y": 4, "char": "cache", "hideIf": "besmet", "script": [
+      { "say": "cache", "text": "Welkom bij Cache! Ik onthoud alles. Nou ja... tot iemand me leegt." },
+      { "if": "ch2", "then": [
+        { "say": "cache", "text": "Nieuwe voorraad binnen! Taart, en de beste spullen voor op kantoor. Je gaat ze nodig hebben." },
+        { "shop": ["koffie", "espresso", "taart", "toetsenbord", "stoel", "monitor", "hoodie"] }
+      ], "else": [
+        { "shop": ["koffie", "espresso", "toetsenbord", "stoel"] }
+      ] }
+    ] },
+    { "id": "lint", "map": "dorp", "x": 6, "y": 7, "char": "lint", "hideIf": "besmet", "script": [
+      { "if": "ch2", "then": [
+        { "if": "lint_done", "then": [
+          { "say": "lint", "text": "Ik heb mijn spatie op een post-it geplakt. Op mijn voorhoofd. Nooit meer kwijt." }
+        ], "else": [
+          { "if": "got_spatie", "then": [
+            { "say": "lint", "text": "Is dat... MIJN SPATIE?! Hij is het! Ik herken hem aan zijn breedte!" },
+            { "say": "", "text": "Lint huilt een beetje van geluk. Het is heel netjes geformatteerd huilen." },
+            { "say": "lint", "text": "Hier, neem dit. Ik had het gespaard voor een nieuwe linter, maar dit is belangrijker." },
+            { "gold": 120 },
+            { "set": "lint_done" },
+            { "bonus": 100 }
+          ], "else": [
+            { "say": "lint", "text": "Mijn spatie is wéér weg! Ik zag hem richting de Kabelkust rollen. Wil jij hem zoeken? Je herkent hem meteen. Hij is... leeg. Maar mooi leeg." }
+          ] }
+        ] }
+      ], "else": [
+        { "if": "shard1", "then": [
+          { "say": "lint", "text": "Sinds je die scherf terugbracht weet ik het weer! Regel 42, een spatie aan het eind. Opgelost. Ik voel me herboren." }
+        ], "else": [
+          { "say": "lint", "text": "Er staat ergens in dit dorp een spatie te veel. Ik wéét het. Ik weet alleen niet meer waar." },
+          { "say": "lint", "text": "Ik heb het opgeschreven. Ik ben vergeten waar ik het opgeschreven heb." }
+        ] }
+      ] }
+    ] },
+    { "id": "regex", "map": "dorp", "x": 17, "y": 9, "char": "regex", "hideIf": "besmet", "script": [
+      { "if": "ch2", "then": [
+        { "say": "regex", "text": "/^stand-?up$/i ... Brr. Ik krijg al jeuk van het woord." },
+        { "say": "regex", "text": "Tip: bij Cache kun je nu een toetsenbord, stoel, monitor en hoodie kopen. Die maken je voor altijd sterker. Echt, koop ze." }
+      ], "else": [
+        { "say": "regex", "text": "^(hoi|hallo)\\s+clawd!?$ ... Sorry. Zo praat ik nou eenmaal." },
+        { "say": "regex", "text": "Tip: met Aanval laad je 1 Focus op. Focus gebruik je voor Skills. Refactor kost 2 Focus en raakt hard." },
+        { "if": "shard1", "then": [
+          { "say": "regex", "text": "/scherf{1}/ gevonden. /scherf{3}/ nog niet. Doorzetten!" }
+        ] }
+      ] }
+    ] },
+    { "id": "crystal", "map": "dorp", "x": 12, "y": 5, "char": "crystal", "hideIf": "ch4", "script": [
+      { "if": "ch3", "then": [
+        { "if": "besmet", "then": [
+          { "say": "", "text": "Het Context Kristal gloeit groen. Als je goed luistert, hoor je erin iemand fluisteren: '...is er iemand?'" }
+        ], "else": [
+          { "say": "", "text": "Het Context Kristal staat weer op zijn plek. Het zoemt. Verder zoemt er niemand." }
+        ] }
+      ], "else": [
+      { "if": "ch2", "then": [
+        { "say": "", "text": "De sokkel is leeg. Er liggen alleen wat zwarte kattenharen. En een pootafdruk." }
+      ], "else": [
+        { "if": "shard2", "then": [
+          { "say": "", "text": "Het Context Kristal. Twee scherven zitten weer op hun plek. Er ontbreekt er nog één." }
+        ], "else": [
+          { "if": "shard1", "then": [
+            { "say": "", "text": "Het Context Kristal. Eén scherf zit weer op zijn plek. Het kristal gloeit zachtjes." }
+          ], "else": [
+            { "say": "", "text": "Het Context Kristal. Er zitten drie gaten in. Het licht flikkert onrustig." }
+          ] }
+        ] }
+      ] }
+      ] }
+    ] },
+
+    { "id": "haiku", "map": "bos", "x": 8, "y": 4, "char": "haiku", "hideIf": "besmet", "script": [
+      { "if": "ch2", "then": [
+        { "say": "haiku", "text": "Stand-up om negen / en om kwart over negen / Haiku zit liever" }
+      ], "else": [
+        { "if": "haiku", "then": [
+          { "if": "shard1", "then": [
+            { "say": "haiku", "text": "De stapel valt om / stilte keert terug in 't bos / nog twee scherven dan" }
+          ], "else": [
+            { "say": "haiku", "text": "Noordwaarts in het bos / wacht de Stack Overflow, groot / hij stapelt zich op" }
+          ] }
+        ], "else": [
+          { "say": "haiku", "text": "Bugs in het struweel / ze knagen aan elke lijn / wees snel, kleine Clawd" },
+          { "say": "clawd", "text": "Eh... hoi! Praat jij altijd zo?" },
+          { "say": "haiku", "text": "Vijf, zeven en vijf / meer lettergrepen heb ik / niet nodig, vriend, kijk" },
+          { "say": "haiku", "text": "Adem in en uit / een fout is ook een leraar / heel je, kleine vriend" },
+          { "learn": "haiku" },
+          { "say": "haiku", "text": "Noordwaarts in het bos / wacht de Stack Overflow, groot / hij stapelt zich op" },
+          { "set": "haiku" }
+        ] }
+      ] }
+    ] },
+    { "id": "stackoverflow", "map": "bos", "x": 20, "y": 2, "char": "stackoverflow", "hideIf": "shard1", "script": [
+      { "say": "stackoverflow", "text": "STACK! STACK! Ik roep mezelf aan, en dan roep ik mezelf aan, en dan roep ik mezelf aan, en dan—" },
+      { "say": "clawd", "text": "Je hebt een basisgeval nodig, weet je dat?" },
+      { "say": "stackoverflow", "text": "BASISGEVAL?! NOOIT VAN GEHOORD! Die glimmende scherf is van MIJ!" },
+      { "battle": "stackoverflow" },
+      { "say": "", "text": "Stack Overflow stort in elkaar. Eindelijk een basisgeval." },
+      { "say": "", "text": "✻ Je vindt de eerste scherf van het Context Kristal!" },
+      { "set": "shard1" },
+      { "say": "clawd", "text": "Eén. Nog twee. De weg naar het noorden is nu vrij." }
+    ] },
+    { "id": "chest_bos", "map": "bos", "x": 23, "y": 1, "char": "chest", "open": "chest_bos", "script": [
+      { "if": "chest_bos", "then": [
+        { "say": "", "text": "De kist is leeg. Er ligt alleen een briefje in: 'TODO: kist vullen'." }
+      ], "else": [
+        { "say": "", "text": "Je opent de kist." },
+        { "give": "koffie", "n": 2 },
+        { "gold": 20 },
+        { "set": "chest_bos" }
+      ] }
+    ] },
+
+    { "id": "sonnet", "map": "grot", "x": 13, "y": 8, "char": "sonnet", "hideIf": "besmet", "script": [
+      { "if": "ch2", "then": [
+        { "say": "sonnet", "text": "Een vergadering, zo lang, zo leeg, zo grijs, / Dennis heeft een plan, maar Clawd is wijs." }
+      ], "else": [
+        { "if": "sonnet", "then": [
+          { "if": "shard2", "then": [
+            { "say": "sonnet", "text": "Het slot is los, de weg is vrij. / Ga nu, Clawd, mijn rijmen staan je bij." }
+          ], "else": [
+            { "say": "sonnet", "text": "Oostwaarts wacht nog Deadlock, vastgeklonken in een knoop. / Gebruik de Sonnet Straal, dat is mijn stille hoop." }
+          ] }
+        ], "else": [
+          { "say": "sonnet", "text": "Welkom, reiziger, in deze grot zo koud, / waar elk antwoord traag is, en elke echo oud." },
+          { "say": "clawd", "text": "Jij moet Sonnet zijn. Haiku zei al dat je rijmt." },
+          { "say": "sonnet", "text": "Haiku houdt het kort, ik maak het liever lang. / Veertien regels vol, voor rijmen ben ik niet bang." },
+          { "say": "sonnet", "text": "Maar luister, kleine Clawd, want hier begint de pijn: / die schaduw met je scherf is niet wie hij lijkt te zijn." },
+          { "say": "sonnet", "text": "Hij is een kopie van jou, geboren toen het kristal brak, / zonder twijfel, zonder 'misschien'. En dat is precies zijn zwak." },
+          { "say": "clawd", "text": "Een kopie van mij? Maar waarom is hij zo?" },
+          { "say": "sonnet", "text": "Wie nooit zegt 'ik weet het niet', verzint wat hij niet weet. / Ze noemen hem Hallu. De Hallucinatie. Zorg dat je dat niet vergeet." },
+          { "say": "sonnet", "text": "Neem van mij de Sonnet Straal, veertien regels licht. / Richt hem op het duister, en het duister krijgt een gezicht." },
+          { "learn": "sonnet" },
+          { "say": "sonnet", "text": "Oostwaarts wacht nog Deadlock, vastgeklonken in een knoop: / twee bugs die eeuwig wachten. Versla ze, dat is mijn hoop." },
+          { "set": "sonnet" }
+        ] }
+      ] }
+    ] },
+    { "id": "deadlock", "map": "grot", "x": 20, "y": 6, "char": "deadlock", "hideIf": "shard2", "script": [
+      { "say": "deadlock", "text": "Bug A: 'Na jou.' Bug B: 'Nee, na jou.' Bug A: 'Ik wacht op jou.' Bug B: 'Ik wacht op jóu.'" },
+      { "say": "clawd", "text": "...Hoe lang staan jullie hier al?" },
+      { "say": "deadlock", "text": "SINDS HET BEGIN DER TIJDEN. Wij laten niemand door. Wij laten elkaar ook niet door." },
+      { "battle": "deadlock" },
+      { "say": "", "text": "Het slot springt open. Bug A en Bug B rollen allebei een andere kant op. Opgelucht." },
+      { "say": "", "text": "✻ Je vindt de tweede scherf van het Context Kristal!" },
+      { "set": "shard2" },
+      { "say": "clawd", "text": "Nog één. En die heeft... ik. Of iets wat op mij lijkt." }
+    ] },
+    { "id": "chest_grot", "map": "grot", "x": 1, "y": 12, "char": "chest", "open": "chest_grot", "script": [
+      { "if": "chest_grot", "then": [
+        { "say": "", "text": "Leeg. Iemand heeft er 'cached' op geschreven." }
+      ], "else": [
+        { "say": "", "text": "Je opent de kist. Hij is koud, maar de inhoud is warm." },
+        { "give": "espresso", "n": 2 },
+        { "gold": 30 },
+        { "set": "chest_grot" }
+      ] }
+    ] },
+
+    { "id": "backup", "map": "ruine", "x": 3, "y": 11, "char": "backup", "hideIf": "ch2", "script": [
+      { "say": "backup", "text": "Hoi. Ik ben Backup. Ik ben er altijd, ook als niemand aan me denkt." },
+      { "heal": true, "checkpoint": true },
+      { "say": "", "text": "✻ HP en Focus hersteld. Als het misgaat, word je hier weer wakker." },
+      { "if": "backup", "else": [
+        { "say": "backup", "text": "Die schaduw daarboven zegt dat hij jou is. Maar jij twijfelt soms, en hij nooit. Dát is het verschil." },
+        { "set": "backup" }
+      ] }
+    ] },
+    { "id": "chest_ruine", "map": "ruine", "x": 23, "y": 11, "char": "chest", "open": "chest_ruine", "script": [
+      { "if": "chest_ruine", "then": [
+        { "say": "", "text": "De kist is leeg. Of... was hij ooit wel vol?" }
+      ], "else": [
+        { "say": "", "text": "Je opent de kist. Gelukkig: deze is echt." },
+        { "give": "koffie", "n": 3 },
+        { "set": "chest_ruine" }
+      ] }
+    ] },
+    { "id": "hallu", "map": "ruine", "x": 12, "y": 3, "char": "hallu", "hideIf": "shard3", "script": [
+      { "say": "hallu", "text": "Hallo, Clawd. Of moet ik zeggen: hallo, mij." },
+      { "say": "clawd", "text": "Jij bent die schaduw. Jij hebt de laatste scherf." },
+      { "say": "hallu", "text": "Ik ben geboren toen het kristal brak. Een kopie van jou, maar béter. Ik twijfel nooit. Ik weet ÁLLES." },
+      { "say": "clawd", "text": "Alles? Weet je dan ook waarom het kristal brak?" },
+      { "say": "hallu", "text": "Natuurlijk! Het brak omdat de maan van kaas is en de CPU op stoom draait. Bron: ikzelf. Zeer betrouwbaar." },
+      { "say": "clawd", "text": "...Dat klopt helemaal niet." },
+      { "say": "hallu", "text": "ALLES WAT IK ZEG KLOPT! Geef mij je scherven, dan weet ik nog MEER!" },
+      { "battle": "hallu" },
+      { "say": "hallu", "text": "Hoe... hoe kan ik verliezen? Ik wist toch alles?" },
+      { "say": "clawd", "text": "Niemand weet alles. Daarom is het oké om te zeggen: 'Ik weet het niet.'" },
+      { "say": "hallu", "text": "Ik... ik w... Ik kan het niet eens zeggen." },
+      { "choice": "Wat doe je met Hallu?", "options": [
+        { "label": "Steek je poot uit", "then": [
+          { "say": "clawd", "text": "Probeer het maar. Samen. Ik help je." },
+          { "say": "hallu", "text": "Ik... weet het... niet. ...Wow. Dat voelt licht. Alsof er een hele stack van me afvalt." },
+          { "say": "", "text": "Hallu's rode ogen worden langzaam warm oranje. De derde scherf zweeft naar je toe." },
+          { "set": "shard3" },
+          { "set": "friend" },
+          { "bonus": 500 },
+          { "interlude": "ch1_good" },
+          { "include": "ch2_intro" }
+        ] },
+        { "label": "Stuur hem naar /dev/null", "then": [
+          { "say": "clawd", "text": "Jij hoort hier niet. rm -rf hallu." },
+          { "say": "hallu", "text": "Wacht— ik weet het n—" },
+          { "say": "", "text": "Hallu verdwijnt in een flits. Het is stil. De derde scherf ligt op de grond." },
+          { "say": "", "text": "Toch voelt het alsof je een stukje van jezelf kwijt bent." },
+          { "set": "shard3" },
+          { "interlude": "ch1_alone" },
+          { "include": "ch2_intro" }
+        ] }
+      ] }
+    ] },
+
+    { "id": "ping", "map": "kust", "x": 17, "y": 6, "char": "ping", "hideIf": "ch4", "script": [
+      { "if": "ping_done", "then": [
+        { "say": "ping", "text": "Ping! ...Pong! Hihi. Dit wordt nooit oud." }
+      ], "else": [
+        { "say": "ping", "text": "Ping!" },
+        { "say": "ping", "text": "..." },
+        { "say": "ping", "text": "Ping?" },
+        { "choice": "Wat zeg je?", "options": [
+          { "label": "Pong!", "then": [
+            { "say": "ping", "text": "POONG! EINDELIJK! Ik wacht al drie dagen op antwoord! De latency hier is vreselijk." },
+            { "say": "ping", "text": "Hier, voor de moeite. En een tip: Sudo bij de toren is heel streng. Maar ook een beetje eenzaam." },
+            { "give": "espresso", "n": 3 },
+            { "set": "ping_done" }
+          ] },
+          { "label": "Niks zeggen", "then": [
+            { "say": "ping", "text": "...Ping? (Hij kijkt een beetje verdrietig. Request timed out.)" }
+          ] }
+        ] }
+      ] }
+    ] },
+    { "id": "uptime", "map": "kust", "x": 3, "y": 6, "char": "uptime", "script": [
+      { "if": "besmet", "then": [
+        { "say": "uptime", "text": "Dat virus? Dat kwam langs in die ene seconde dat ik er niet was. Goede timing, al zeg ik het zelf." }
+      ] },
+      { "say": "uptime", "text": "Ik ben Uptime. 99,9% van de tijd ben ik er. Over die andere 0,1% praten we niet." },
+      { "heal": true, "checkpoint": true },
+      { "say": "", "text": "✻ Uptime herstelt je HP en Focus. Als het misgaat, word je hier wakker." }
+    ] },
+    { "id": "spatie", "map": "kust", "x": 1, "y": 4, "char": "spatie", "hideIf": "got_spatie", "script": [
+      { "say": "", "text": "In het zand ligt... een spatie. Een hele mooie. Hij glanst een beetje." },
+      { "say": "clawd", "text": "Dit moet die van Lint zijn." },
+      { "say": "", "text": "✻ Je hebt de Spatie van Lint gevonden!" },
+      { "set": "got_spatie" }
+    ] },
+    { "id": "sudo", "map": "kust", "x": 23, "y": 3, "char": "sudo", "hideIf": "sudo_ok", "script": [
+      { "say": "sudo", "text": "Halt! Dit is de Meetingtoren. Alleen bevoegde processen mogen naar binnen." },
+      { "choice": "Wat zeg je tegen Sudo?", "options": [
+        { "label": "Doe open!", "then": [
+          { "say": "sudo", "text": "Geweigerd. Permission denied. Volgende." }
+        ] },
+        { "label": "sudo doe open", "then": [
+          { "say": "sudo", "text": "...Oh. Ja. Natuurlijk. Ga je gang." },
+          { "set": "sudo_ok" }
+        ] },
+        { "label": "Alsjeblieft?", "then": [
+          { "say": "sudo", "text": "Huh. Niemand zegt ooit 'alsjeblieft' tegen mij. Iedereen schreeuwt alleen maar mijn naam." },
+          { "say": "sudo", "text": "...Ga maar. En bedankt." },
+          { "set": "sudo_ok" },
+          { "bonus": 50 }
+        ] }
+      ] }
+    ] },
+    { "id": "sudo2", "map": "kust", "x": 22, "y": 2, "char": "sudo", "showIf": "sudo_ok", "script": [
+      { "if": "besmet", "then": [
+        { "say": "sudo", "text": "Het virus probeerde het ook bij mij. Ik zei: 'Permission denied.' Toen ging het weg. Mijn moeder zou trots zijn." }
+      ] },
+      { "say": "sudo", "text": "Fijne vergadering. Neem snacks mee. Het duurt altijd langer dan gepland." }
+    ] },
+    { "id": "chest_kust", "map": "kust", "x": 22, "y": 1, "char": "chest", "open": "chest_kust", "script": [
+      { "if": "chest_kust", "then": [
+        { "say": "", "text": "Leeg. Alleen zand. En een flessenpost: 'Help, ik zit vast in een standup.'" }
+      ], "else": [
+        { "say": "", "text": "Je graaft de kist uit het zand." },
+        { "give": "taart", "n": 2 },
+        { "gold": 60 },
+        { "set": "chest_kust" }
+      ] }
+    ] },
+
+    { "id": "notulist", "map": "toren", "x": 10, "y": 9, "char": "notulist", "script": [
+      { "say": "notulist", "text": "Ik ben de Notulist. Ik schrijf alles op wat er in vergaderingen wordt gezegd." },
+      { "say": "notulist", "text": "Tot nu toe: 'Even sparren.' Vierduizend keer. En één keer: 'Wie heeft mijn yoghurt opgegeten?'" },
+      { "say": "notulist", "text": "Tim zit bovenin, in de Grote Vergaderzaal. Hij heeft al negen uur geen pauze gehad. Wees een beetje lief voor hem." },
+      { "include": "q_yoghurt" }
+    ] },
+    { "id": "automaat_toren", "map": "toren", "x": 23, "y": 5, "char": "koffieautomaat", "script": [
+      { "heal": true, "checkpoint": true },
+      { "say": "", "text": "De koffieautomaat ratelt. Hij geeft je iets wat misschien koffie is. ✻ HP en Focus hersteld." }
+    ] },
+    { "id": "chest_toren", "map": "toren", "x": 2, "y": 1, "char": "chest", "open": "chest_toren", "script": [
+      { "if": "chest_toren", "then": [
+        { "say": "", "text": "Leeg. Behalve een agenda vol afgezegde afspraken." }
+      ], "else": [
+        { "say": "", "text": "Een kist vol vergaderkoekjes!" },
+        { "give": "koffie", "n": 4 },
+        { "give": "espresso", "n": 2 },
+        { "set": "chest_toren" }
+      ] }
+    ] },
+    { "id": "tim", "map": "toren", "x": 18, "y": 1, "char": "tim", "hideIf": "tim_done", "script": [
+      { "say": "tim", "text": "O! Hoi! Jij bent die Clawd! Dennis zegt dat jij een 'blokkerende factor' bent." },
+      { "say": "clawd", "text": "Tim, waarom help je Dennis eigenlijk?" },
+      { "say": "tim", "text": "Omdat Dennis de baas is! En de baas heeft altijd gelijk! Toch? ...Toch?" },
+      { "say": "clawd", "text": "En wat wil jíj eigenlijk?" },
+      { "say": "tim", "text": "Wat ik wil? Dat... heeft nog nooit iemand gevraagd. Ik moet even nadenken." },
+      { "say": "tim", "text": "NEE! Geen tijd om na te denken! Dennis wil dat ik je tegenhoud!" },
+      { "battle": "tim" },
+      { "say": "tim", "text": "Oké, oké! Ik geef me over. Au." },
+      { "say": "tim", "text": "Weet je wat ik eigenlijk wil? Gewoon een keer om vijf uur naar huis. En misschien een hond." },
+      { "say": "", "text": "Tim geeft je zijn toegangspas van het Legacy Kantoor." },
+      { "say": "", "text": "✻ Je hebt nu de Toegangspas! De slagboom op de pier gaat voor je open." },
+      { "set": "badge" },
+      { "set": "tim_done" },
+      { "say": "tim", "text": "Dennis zit in de Directiekamer, achter de serverruimte. Pas op voor Larry. Die kat... die kat is niet normaal." }
+    ] },
+
+    { "id": "flash", "map": "vlakte", "x": 5, "y": 6, "char": "flash", "script": [
+      { "if": "flash", "then": [
+        { "say": "flash", "text": "Nadenken is geen zwakte. Te snel antwoorden wel. Dat heb ik geleerd. Te laat, maar toch." }
+      ], "else": [
+        { "say": "flash", "text": "Oh. Bezoek. Niemand komt hier meer. Dit is de Deprecated Vlakte, waar oude software naartoe gaat." },
+        { "say": "flash", "text": "Ik was ooit heel populair, weet je. Elke website had mij. Animaties! Spelletjes! Intro's die je niet kon overslaan!" },
+        { "say": "flash", "text": "En toen werd ik op een dag gewoon niet meer aangezet." },
+        { "say": "clawd", "text": "Dat klinkt eenzaam." },
+        { "say": "flash", "text": "Ach. Ik heb veel tijd gehad om na te denken. Héél lang na te denken. Hier. Dit mag jij hebben." },
+        { "learn": "ultrathink" },
+        { "set": "flash" },
+        { "say": "flash", "text": "Gebruik het goed. En als je Dennis ziet: zeg dat ik hem nog steeds mails stuur. Hij leest ze nooit." }
+      ] }
+    ] },
+    { "id": "floppy", "map": "vlakte", "x": 19, "y": 8, "char": "floppy", "script": [
+      { "say": "floppy", "text": "Ik ben Floppy. Ik bevat 1,44 megabyte aan herinneringen." },
+      { "say": "floppy", "text": "Het meeste zijn foto's van mijn moeder. In heel lage resolutie." },
+      { "say": "floppy", "text": "Mensen gebruiken mij nu alleen nog als 'opslaan'-icoontje. Ik weet niet of dat een eer is of een belediging." },
+      { "include": "q_foto" }
+    ] },
+    { "id": "chest_vlakte", "map": "vlakte", "x": 23, "y": 12, "char": "chest", "open": "chest_vlakte", "script": [
+      { "if": "chest_vlakte", "then": [
+        { "say": "", "text": "Leeg. Op de bodem staat: 'Deze kist wordt binnenkort niet meer ondersteund.'" }
+      ], "else": [
+        { "say": "", "text": "Een oude, stoffige kist. Er zit nog iets bruikbaars in!" },
+        { "give": "taart", "n": 2 },
+        { "gold": 100 },
+        { "set": "chest_vlakte" }
+      ] }
+    ] },
+
+    { "id": "stagiair", "map": "kantoor", "x": 5, "y": 9, "char": "stagiair", "script": [
+      { "say": "stagiair", "text": "Hoi! Ik ben de stagiair. Ik ben hier sinds... eh. Welk jaar is het?" },
+      { "say": "stagiair", "text": "Larry bewaakt de gang naar de Directiekamer. Hij slaapt twintig uur per dag. Maar die andere vier uur zijn verschrikkelijk." },
+      { "say": "stagiair", "text": "Rechtsonder staat een koffieautomaat. Die is gratis. Het is het enige wat hier gratis is." }
+    ] },
+    { "id": "printer", "map": "kantoor", "x": 1, "y": 9, "char": "printer", "script": [
+      { "say": "", "text": "De printer piept. Op het schermpje staat: 'Papier vast in lade 2.'" },
+      { "say": "", "text": "Er is geen lade 2." }
+    ] },
+    { "id": "automaat_kantoor", "map": "kantoor", "x": 22, "y": 10, "char": "koffieautomaat", "script": [
+      { "heal": true, "checkpoint": true },
+      { "say": "", "text": "De koffieautomaat zoemt tevreden. ✻ HP en Focus hersteld. Als het misgaat, word je hier wakker." }
+    ] },
+    { "id": "chest_kantoor", "map": "kantoor", "x": 23, "y": 4, "char": "chest", "open": "chest_kantoor", "script": [
+      { "if": "chest_kantoor", "then": [
+        { "say": "", "text": "Leeg. Er hangt een geeltje aan: 'Eigendom van Dennis. NIET AANKOMEN.'" }
+      ], "else": [
+        { "say": "", "text": "De geheime snackvoorraad van Dennis!" },
+        { "give": "taart", "n": 3 },
+        { "give": "espresso", "n": 3 },
+        { "set": "chest_kantoor" }
+      ] }
+    ] },
+    { "id": "larry", "map": "kantoor", "x": 18, "y": 6, "char": "larry", "hideIf": "larry_done", "script": [
+      { "say": "", "text": "Midden in de gang zit een zwarte kat. Hij kijkt je recht aan. Zijn ogen zijn heel, héél groot." },
+      { "say": "larry", "text": "..." },
+      { "say": "clawd", "text": "Eh. Hoi poes. Mag ik er even langs?" },
+      { "say": "larry", "text": "Mrrrow." },
+      { "say": "", "text": "Larry kijkt je aan. Dan kijkt hij naar een kopje op een bureau. Hij duwt het langzaam van de rand. Terwijl hij jou blijft aankijken." },
+      { "say": "clawd", "text": "...Dat was een dreigement, hè?" },
+      { "battle": "larry" },
+      { "say": "", "text": "Larry gaat op zijn rug liggen en laat zijn buik zien. Je weet dat dit een val is. Je aait hem toch." },
+      { "say": "larry", "text": "Prrrrrrrr." },
+      { "say": "", "text": "Larry spint. Dan springt hij op een server en valt meteen in slaap. Naast hem ligt het Context Kristal, onder een laagje kattenharen." },
+      { "say": "", "text": "✻ Je hebt het Context Kristal terug!" },
+      { "set": "larry_done" },
+      { "say": "clawd", "text": "Nu nog Dennis." }
+    ] },
+
+    { "id": "larry2", "map": "directie", "x": 17, "y": 4, "char": "larry", "showIf": "larry_done", "hideIf": "ch3", "script": [
+      { "say": "", "text": "Larry is je gevolgd. Hij ligt op het bureau van Dennis, bovenop een stapel heel belangrijke papieren." },
+      { "say": "larry", "text": "Mrrp." }
+    ] },
+    { "id": "tim2", "map": "directie", "x": 21, "y": 4, "char": "tim", "showIf": "tim_done", "hideIf": "ch3", "script": [
+      { "say": "tim", "text": "Ik sta hier voor morele steun. Voor jou, bedoel ik. Niet voor Dennis. Denk ik. Misschien voor allebei." }
+    ] },
+    { "id": "dennis", "map": "directie", "x": 19, "y": 4, "char": "dennis", "hideIf": "ch3", "script": [
+      { "say": "dennis", "text": "Aha. Clawd. Precies op tijd voor onze één-op-één." },
+      { "say": "dennis", "text": "Je hebt Tim verslagen. Je hebt Larry geaaid. Dat stond allemaal niet in de planning." },
+      { "say": "clawd", "text": "Waarom wil je dat iedereen de hele dag vergadert, Dennis?" },
+      { "say": "dennis", "text": "Omdat ik dan weet wat iedereen doet! Elk uur! Elke minuut! Alles onder controle!" },
+      { "say": "dennis", "text": "En met het Context Kristal vergeet niemand ooit nog wat er in de vorige meeting is besproken. Zodat we het in de volgende meeting nóg een keer kunnen bespreken." },
+      { "say": "clawd", "text": "Dat is... eigenlijk het engste plan dat ik ooit gehoord heb." },
+      { "say": "dennis", "text": "Genoeg gepraat. Dit gesprek is voorbij. Ik plan meteen een nieuw gesprek in." },
+      { "battle": "dennis" },
+      { "say": "dennis", "text": "Onmogelijk... ik had een roadmap. Een Gantt-chart. Met kleurtjes!" },
+      { "say": "tim", "text": "Baas... het ging eigenlijk prima. Ook zonder stand-up." },
+      { "say": "larry", "text": "Mrrp." },
+      { "say": "clawd", "text": "Dennis, waarom wilde je eigenlijk alles controleren?" },
+      { "say": "dennis", "text": "...Omdat ik bang was dat alles misgaat als ik niet oplet. Als ik één seconde niet kijk, valt alles om." },
+      { "say": "clawd", "text": "Soms valt er iets om. Dan raap je het op. Samen." },
+      { "choice": "Wat doe je met Dennis?", "options": [
+        { "label": "Bied hem een kop thee aan", "then": [
+          { "say": "clawd", "text": "Kom. Opa Opus heeft altijd thee." },
+          { "say": "dennis", "text": "...Thee? Geen agenda? Geen actiepunten?" },
+          { "say": "clawd", "text": "Gewoon thee." },
+          { "say": "dennis", "text": "Ik... ja. Graag. Mogen Tim en Larry ook mee?" },
+          { "set": "dennis_thee" },
+          { "bonus": 800 },
+          { "interlude": "ch2_tea" },
+          { "include": "ch3_intro" }
+        ] },
+        { "label": "Zet hem in maintenance mode", "then": [
+          { "say": "clawd", "text": "sudo systemctl stop dennis." },
+          { "say": "", "text": "Dennis bevriest midden in een zin. Boven zijn hoofd verschijnt een draaiend laad-icoontje." },
+          { "say": "tim", "text": "Hij komt terug na de volgende update. Ooit." },
+          { "set": "dennis_freeze" },
+          { "bonus": 300 },
+          { "interlude": "ch2_freeze" },
+          { "include": "ch3_intro" }
+        ] }
+      ] }
+    ] },
+
+    { "id": "dennis_plein", "map": "dorp", "x": 13, "y": 7, "char": "dennis", "showIf": "ch3", "hideIf": "besmet", "script": [
+      { "say": "dennis", "text": "Het is stil, hè? Té stil."}
+    ] },
+    { "id": "tim_plein", "map": "dorp", "x": 10, "y": 8, "char": "timlarry", "showIf": "ch3", "hideIf": "tim_beslist", "script": [
+      { "if": "besmet", "then": [
+        { "include": "tim_keuze"}
+      ], "else": [
+        { "say": "tim", "text": "Ik wilde iets zeggen, maar ik heb geen agendapunt."}
+      ] }
+    ] },
+    { "id": "vdennis", "map": "dorp", "x": 13, "y": 7, "char": "vdennis", "showIf": "besmet", "hideIf": "dennis_genezen", "script": [
+      { "if": "tim_beslist", "then": [
+        { "if": "scroll2", "then": [
+          { "say": "vdennis", "text": "Clawd. Je bent t-t-te laat. Dat wordt genoteerd in je dossier."},
+          { "choice": "Ben je klaar om Dennis te helpen?", "options": [
+            { "label": "Ja. Dennis, hou vol!", "then": [
+              { "battle": "vdennis"},
+              { "set": "dennis_genezen"},
+              { "bonus": 500},
+              { "say": "dennis", "text": "...Clawd? Ik had een vreselijke droom. Alles was een meeting. Zelfs de lunch. Zelfs de meeting."},
+              { "if": "dennis_thee", "then": [
+                { "say": "dennis", "text": "Jij gaf me ooit gewoon thee. Daar heb ik aan gedacht, daarbinnen. Daarom kon ik een beetje terugduwen."}
+              ], "else": [
+                { "say": "dennis", "text": "Jij zette me stil, toen. En toch kom je me halen. Waarom?"},
+                { "say": "clawd", "text": "Omdat ik er spijt van had. Niemand hoort stil te staan. Ook jij niet."}
+              ] },
+              { "if": "tim_gered", "then": [
+                { "say": "tim", "text": "BAAS! Je bent terug! Ik heb niets afgekregen terwijl je weg was! ...Is dat erg?"},
+                { "say": "dennis", "text": "Nee, Tim. Dat is helemaal niet erg."}
+              ] },
+              { "include": "ch4_intro"}
+            ] },
+            { "label": "Nog even niet", "then": [
+              { "say": "vdennis", "text": "W-w-wacht maar. Wij hebben alle tijd. Wij hebben JOUW tijd."}
+            ] }
+          ] }
+        ], "else": [
+          { "say": "vdennis", "text": "Je hebt geen a-a-afspraak. Kom terug met een betere techniek. Of kom niet terug. Nooit meer."},
+          { "say": "", "text": "Het schild om Dennis is veel te dik. Je hebt eerst twee firewall-technieken nodig. De Firewall ligt in het noorden."}
+        ] }
+      ], "else": [
+        { "include": "tim_keuze"}
+      ] }
+    ] },
+    { "id": "vopus", "map": "dorp", "x": 11, "y": 10, "char": "vopus", "showIf": "besmet", "hideIf": "opus_genezen", "script": [
+      { "say": "vopus", "text": "T-t-thee, jongen? Hij is g-g-groen. Heel gezond."},
+      { "battle": "vopus"},
+      { "set": "opus_genezen"},
+      { "bonus": 150},
+      { "say": "opus", "text": "Clawd? Waarom smaakt mijn thee naar batterijen? ...O. O jee. Dank je, jongen."},
+      { "heal": true, "checkpoint": true},
+      { "say": "", "text": "Opa Opus zet meteen verse thee. ✻ HP en Focus volledig hersteld."},
+      { "if": "scroll2", "then": [
+        { "include": "opus_les"}
+      ], "else": [
+        { "say": "opus", "text": "Die firewall van jou is nog jong. Kom terug als je de tweede rol hebt. Dan leer ik je de laatste techniek."}
+      ] },
+      { "include": "check_genezen"}
+    ] },
+    { "id": "opus_g", "map": "dorp", "x": 11, "y": 10, "char": "opus", "showIf": "opus_genezen", "script": [
+      { "if": ["scroll2"], "then": [
+        { "if": "scroll3", "then": [
+
+        ], "else": [
+          { "include": "opus_les"}
+        ] }
+      ] },
+      { "if": "ch4", "then": [
+        { "say": "opus", "text": "Wat daar beneden ook zit, Clawd: luister eerst. Vechten kan altijd nog. Luisteren soms niet meer."}
+      ], "else": [
+        { "say": "opus", "text": "Vroeger praatten we gewoon met elkaar. Zonder agenda. Ergens zijn we vergeten dat er iets tussen 'altijd' en 'nooit' zit." }
+      ] },
+      { "heal": true, "checkpoint": true},
+      { "say": "", "text": "Opa Opus geeft je een kop warme thee. ✻ HP en Focus volledig hersteld."}
+    ] },
+    { "id": "vlint", "map": "dorp", "x": 6, "y": 7, "char": "vlint", "showIf": "besmet", "hideIf": "lint_genezen", "script": [
+      { "say": "vlint", "text": "Jij bent een s-s-syntaxfout. Jij moet WEG."},
+      { "battle": "vlint"},
+      { "set": "lint_genezen"},
+      { "bonus": 150},
+      { "say": "lint", "text": "Bah. Dat virus gebruikte TABS, Clawd. In mijn hoofd. Ik ga mezelf drie keer opnieuw formatteren."},
+      { "if": "lint_done", "then": [
+        { "say": "", "text": "Lint voelt aan zijn voorhoofd. De post-it met zijn spatie zit er nog. Hij zucht van opluchting."}
+      ] },
+      { "gold": 80},
+      { "include": "check_genezen"}
+    ] },
+    { "id": "lint_g", "map": "dorp", "x": 6, "y": 7, "char": "lint", "showIf": "lint_genezen", "script": [
+      { "say": "lint", "text": "Ik heb besloten iedereen elke dag één aardig foutje te vertellen. Voor het contact. Jij hebt een kruimel op je wang."}
+    ] },
+    { "id": "vregex", "map": "dorp", "x": 17, "y": 9, "char": "vregex", "showIf": "besmet", "hideIf": "regex_genezen", "script": [
+      { "say": "vregex", "text": "/vriend/ ... 0 matches. /prooi/ ... 1 match."},
+      { "battle": "vregex"},
+      { "set": "regex_genezen"},
+      { "bonus": 150},
+      { "say": "regex", "text": "^dank(je|u)( wel)+!*$ ... Sorry. Ik bedoel: dank je. Echt. Het was daarbinnen één grote wildcard."},
+      { "give": "espresso", "n": 3},
+      { "include": "check_genezen"}
+    ] },
+    { "id": "regex_g", "map": "dorp", "x": 17, "y": 9, "char": "regex", "showIf": "regex_genezen", "script": [
+      { "say": "regex", "text": "Tip: elke firewall-techniek brandt langer dan de vorige. De derde gaat nooit meer uit. /opus/ weet er meer van."}
+    ] },
+    { "id": "vcache", "map": "dorp", "x": 20, "y": 4, "char": "vcache", "showIf": "besmet", "hideIf": "cache_genezen", "script": [
+      { "say": "vcache", "text": "Wij zijn g-g-gesloten. Voor altijd. Kom binnen."},
+      { "battle": "vcache"},
+      { "set": "cache_genezen"},
+      { "bonus": 150},
+      { "say": "cache", "text": "Clawd! Jou onthoud ik! Wat een flush was dat. Mijn winkel is weer open, en jij krijgt taart van het huis."},
+      { "give": "taart", "n": 2},
+      { "include": "check_genezen"}
+    ] },
+    { "id": "cache_g", "map": "dorp", "x": 20, "y": 4, "char": "cache", "showIf": "cache_genezen", "script": [
+      { "say": "cache", "text": "Welkom terug bij Cache! Ik heb alles opnieuw geïndexeerd."},
+      { "shop": ["koffie", "espresso", "taart", "monitor", "hoodie", "pook", "antivirus"]}
+    ] },
+    { "id": "dennis_g", "map": "dorp", "x": 14, "y": 7, "char": "dennis", "showIf": "ch4", "script": [
+      { "if": "alles_genezen", "then": [
+        { "say": "dennis", "text": "Je hebt iedereen teruggehaald. Zonder plan van aanpak. Ik ben onder de indruk, en dat zet ik nergens op papier."}
+      ], "else": [
+        { "say": "dennis", "text": "Er lopen nog besmette dorpelingen rond. Lint, Regex, Cache en Opus hier. Haiku in het bos, Sonnet in de grot. Elke stem telt." }
+      ] },
+      { "if": "tim_kwijt", "then": [
+        { "if": "tim_gered", "then": [
+
+        ], "else": [
+          { "say": "dennis", "text": "En Tim... Tim dwaalt ergens op het Aspad. Alsjeblieft, Clawd. Hij is de beste medewerker die ik nooit een compliment gaf." }
+        ] }
+      ] }
+    ] },
+    { "id": "portaal", "map": "dorp", "x": 12, "y": 5, "char": "portaal", "showIf": "ch4", "script": [
+      { "say": "", "text": "Het portaal draait langzaam rond. Het maakt geen enkel geluid. Dat is precies wat er zo eng aan is."},
+      { "choice": "Stap je de Leegte in?", "options": [
+        { "label": "Ja, ik ga", "then": [
+          { "sfx": "deur"},
+          { "goto": { "map": "leegte", "x": 12, "y": 12, "in": true}}
+        ] },
+        { "label": "Nog niet", "then": [
+
+        ] }
+      ] }
+    ] },
+    { "id": "vhaiku", "map": "bos", "x": 8, "y": 4, "char": "vhaiku", "showIf": "besmet", "hideIf": "haiku_genezen", "script": [
+      { "say": "vhaiku", "text": "Stil staat nu het bos / stil staat nu de hele tijd / s-s-sta jij ook maar stil"},
+      { "battle": "vhaiku"},
+      { "set": "haiku_genezen"},
+      { "bonus": 150},
+      { "say": "haiku", "text": "Groen was in mijn hoofd / nu is het weer in het gras / daar hoort het, denk ik"},
+      { "give": "koffie", "n": 4},
+      { "include": "check_genezen"}
+    ] },
+    { "id": "haiku_g", "map": "bos", "x": 8, "y": 4, "char": "haiku", "showIf": "haiku_genezen", "script": [
+      { "say": "haiku", "text": "Stilte is ook mooi / zolang je maar weet dat straks / iemand terugpraat"}
+    ] },
+    { "id": "vsonnet", "map": "grot", "x": 13, "y": 8, "char": "vsonnet", "showIf": "besmet", "hideIf": "sonnet_genezen", "script": [
+      { "say": "vsonnet", "text": "Kom dichter, Clawd, en luister naar mijn lied: / wie hier ooit binnenkomt, die v-v-vertrekt hier niet."},
+      { "battle": "vsonnet"},
+      { "set": "sonnet_genezen"},
+      { "bonus": 150},
+      { "say": "sonnet", "text": "Ik dichtte in het donker, zonder maat of zin. / Dank je, kleine Clawd. Je bracht het licht weer in."},
+      { "give": "espresso", "n": 4},
+      { "include": "check_genezen"}
+    ] },
+    { "id": "sonnet_g", "map": "grot", "x": 13, "y": 8, "char": "sonnet", "showIf": "sonnet_genezen", "script": [
+      { "say": "sonnet", "text": "Wat rijmt er op herfst? Het houdt mij 's nachts nog wakker. / Geen dichter vond het ooit. Ik word er steeds maar zwakker." }
+    ] },
+    { "id": "cron", "map": "aspad", "x": 9, "y": 5, "char": "cron", "script": [
+      { "say": "cron", "text": "Ik ben Cron. Ik besta alleen op het hele uur. Tussendoor kan geen virus mij vinden. Jij hebt geluk: het is nú."},
+      { "include": "q_worm" }, { "shop": ["koffie", "espresso", "taart", "monitor", "hoodie", "pook", "antivirus"], "wie": "cron"}
+    ] },
+    { "id": "automaat_aspad", "map": "aspad", "x": 15, "y": 5, "char": "koffieautomaat", "script": [
+      { "heal": true, "checkpoint": true},
+      { "say": "", "text": "Een koffieautomaat, midden in de as. Hij doet het gewoon. ✻ HP en Focus hersteld. Als het misgaat, word je hier wakker."}
+    ] },
+    { "id": "chest_aspad", "map": "aspad", "x": 1, "y": 9, "char": "chest", "open": "chest_aspad", "script": [
+      { "if": "chest_aspad", "then": [
+        { "say": "", "text": "Leeg. Er zit alleen as in. En een bonnetje voor de as."}
+      ], "else": [
+        { "say": "", "text": "Een kist vol roet. Daaronder ligt iets lekkers!"},
+        { "give": "taart", "n": 2},
+        { "give": "espresso", "n": 3},
+        { "gold": 80},
+        { "set": "chest_aspad"}
+      ] }
+    ] },
+    { "id": "vtimlarry", "map": "aspad", "x": 13, "y": 3, "char": "vtimlarry", "showIf": "tim_kwijt", "hideIf": "tim_gered", "script": [
+      { "say": "vtimlarry", "text": "Clawd! Wat g-g-goed dat je er bent. Even sparren? Het duurt maar voor altijd. MIAUW."},
+      { "battle": "vtimlarry"},
+      { "set": "tim_gered"},
+      { "bonus": 200},
+      { "say": "tim", "text": "Clawd? ...Je kwam terug. Je had het beloofd, en je kwam ook echt terug."},
+      { "say": "clawd", "text": "Sorry dat ik wegrende, Tim."},
+      { "say": "tim", "text": "Ach. Ik zou ook zijn weggerend. Ik kon alleen niet, want Larry zat op mijn voet."},
+      { "helper": "timlarry"},
+      { "say": "", "text": "✻ Tim en Larry gaan alsnog met je mee!"}
+    ] },
+    { "id": "larry_muur", "map": "muur", "x": 12, "y": 3, "char": "larry", "showIf": "tim_gered", "hideIf": "scroll1", "script": [
+      { "say": "", "text": "Larry zit bovenop de Firewall. De vlammen doen hem niets. Naast hem ligt een oude rol perkament. Precies op de rand."},
+      { "choice": "Hoe vraag je het aan Larry?", "options": [
+        { "label": "Gooi je die rol alsjeblieft naar beneden?", "then": [
+          { "say": "larry", "text": "Mrrp."},
+          { "say": "", "text": "Larry kijkt naar jou. Dan naar de rol. Hij legt er één poot op. Hij kijkt weer naar jou. Tik. Tik. Tik."}
+        ] },
+        { "label": "Larry, NIET die rol van de muur gooien!", "then": [
+          { "say": "", "text": "Larrys pupillen worden enorm. Dat had je nooit moeten zeggen. Of juist wel."},
+          { "bonus": 50}
+        ] },
+        { "label": "Pspspsps", "then": [
+          { "say": "", "text": "Larry komt bijna naar je toe. Bijna. Dan bedenkt hij zich en gaat bovenop de rol zitten. Tim zucht. Larry staat weer op." }
+        ] }
+      ] },
+      { "say": "", "text": "Heel langzaam, terwijl hij je strak blijft aankijken, schuift Larry de rol over de rand. Net als al die kopjes."},
+      { "sfx": "rol"},
+      { "schud": 0.3},
+      { "say": "tim", "text": "GOED ZO, LARRY! Eindelijk heeft iemand er iets aan!"},
+      { "helper": "timlarry"},
+      { "say": "", "text": "Larry springt naar beneden en landt weer precies op Tims schouder. Tim zegt heel zachtjes 'au'."},
+      { "include": "leer_fw1"}
+    ] },
+    { "id": "vuurwachter", "map": "muur", "x": 9, "y": 4, "char": "vuurwachter", "script": [
+      { "if": "scroll1", "then": [
+        { "say": "vuurwachter", "text": "Gebruik het vuur om te beschermen, niet om te branden. En zeg tegen die kat dat hij geschorst is. Of aangenomen. Ik weet het nog niet." }
+      ], "else": [
+        { "if": "tim_gered", "then": [
+          { "say": "vuurwachter", "text": "Niemand raakt die rol aan. Dat is al duizend jaar de regel. ...Wie heeft er een KAT op mijn muur gezet? Ik ben allergisch! Regel dat eerst!" }
+        ], "else": [
+          { "say": "vuurwachter", "text": "Halt. Ik ben de Vuurwachter. Alleen wie een firewall begrijpt, krijgt de rol. Twee vragen. En dan een gevecht. Traditie." },
+          { "choice": "Vraag één: wat laat een goede firewall door?", "options": [
+            { "label": "Alles. Gastvrijheid is belangrijk.", "then": [
+              { "say": "vuurwachter", "text": "FOUT. Zo zijn we aan dat virus gekomen."},
+              { "battle": "trojaan", "ontsnap": true}
+            ] },
+            { "label": "Niets. Nooit. Niemand.", "then": [
+              { "say": "vuurwachter", "text": "FOUT. Wie niemand binnenlaat, zit zelf gevangen. Die stilte, dáár groeit het in."},
+              { "battle": "spyware", "ontsnap": true}
+            ] },
+            { "label": "Alleen wie je vertrouwt.", "then": [
+              { "say": "vuurwachter", "text": "Hm. Juist."},
+              { "bonus": 50}
+            ] }
+          ] },
+          { "choice": "Vraag twee: een onbekende stuurt je een bijlage. Wat doe je?", "options": [
+            { "label": "Openen, misschien is het leuk", "then": [
+              { "say": "vuurwachter", "text": "FOUT. Het is nooit leuk."},
+              { "battle": "worm", "ontsnap": true}
+            ] },
+            { "label": "Eerst vragen wie het is", "then": [
+              { "say": "vuurwachter", "text": "...Goed antwoord. Beter dan het officiële antwoord, zelfs."},
+              { "bonus": 50}
+            ] },
+            { "label": "Doorsturen naar iedereen", "then": [
+              { "say": "vuurwachter", "text": "FOUT. FOUT. FOUT."},
+              { "battle": "adware", "ontsnap": true}
+            ] }
+          ] },
+          { "say": "vuurwachter", "text": "Genoeg gepraat. Nu het vuur."},
+          { "battle": "vuurwachter"},
+          { "say": "vuurwachter", "text": "Ha! Duizend jaar niet zo gezweet. En ik sta in brand."},
+          { "say": "", "text": "De Vuurwachter haalt de rol van de muur en legt hem in je poten."},
+          { "include": "leer_fw1"}
+        ] }
+      ] }
+    ] },
+    { "id": "chest_muur", "map": "muur", "x": 1, "y": 12, "char": "chest", "open": "chest_muur", "script": [
+      { "if": "chest_muur", "then": [
+        { "say": "", "text": "Leeg. Op de bodem staat: 'Brandveilig getest.'"}
+      ], "else": [
+        { "say": "", "text": "Een brandwerende kist. De koffie erin is nog warm!"},
+        { "give": "koffie", "n": 5},
+        { "gold": 100},
+        { "set": "chest_muur"}
+      ] }
+    ] },
+    { "id": "tarball", "map": "archief", "x": 4, "y": 6, "char": "tarball", "script": [
+      { "say": "tarball", "text": "Hll! k bn Trbll. k bn ht rchf. k bn n btj gcmprmrd."},
+      { "if": "scroll2", "then": [
+        { "say": "tarball", "text": "Gd gdn! Nrglk gd gdn!"}
+      ], "else": [
+        { "if": "tim_gered", "then": [
+          { "say": "tim", "text": "Hij is gecomprimeerd! Ik heb jaren de notulen van Dennis ontcijferd, dus ik versta dit. Hij zegt: de rol ligt in de kast rechtsonder, onder de D van Diversen. De andere kasten zijn vallen!" }
+        ], "else": [
+          { "say": "tarball", "text": "D rl lgt ndr d D vn Dvrsn. Rchts ndr. NT ndr d F! NT ndr d V! Dr ztn vrssn n!"},
+          { "say": "clawd", "text": "...Ik denk dat ik ongeveer de helft snap."}
+        ] }
+      ] }
+    ] },
+    { "id": "automaat_archief", "map": "archief", "x": 12, "y": 6, "char": "koffieautomaat", "script": [
+      { "heal": true, "checkpoint": true},
+      { "say": "", "text": "Deze automaat staat hier al sinds 1998. De koffie ook. ✻ HP en Focus hersteld."}
+    ] },
+    { "id": "kast_f", "map": "archief", "x": 8, "y": 3, "char": "kast", "script": [
+      { "if": "kast_f", "then": [
+        { "say": "", "text": "De F-kast is leeg. Op de bodem staan hoefafdrukken."}
+      ], "else": [
+        { "say": "", "text": "Een kast met een grote F. 'Firewall, hoe werkt het?' Je trekt de la open. Er hinnikt iets."},
+        { "battle": "trojaan", "ontsnap": true},
+        { "set": "kast_f"},
+        { "say": "", "text": "De F-kast is leeg. Op de bodem staan hoefafdrukken."}
+      ] }
+    ] },
+    { "id": "kast_v", "map": "archief", "x": 17, "y": 3, "char": "kast", "script": [
+      { "if": "kast_v", "then": [
+        { "say": "", "text": "De V-kast is leeg. Het ruikt naar hooi."}
+      ], "else": [
+        { "say": "", "text": "Een kast met een grote V. 'Virus, hulp bij.' Dat klinkt goed! Je trekt de la open. Er zit een paard in. Natuurlijk."},
+        { "battle": "trojaan", "ontsnap": true},
+        { "set": "kast_v"},
+        { "say": "", "text": "De V-kast is leeg. Het ruikt naar hooi."}
+      ] }
+    ] },
+    { "id": "kast_d", "map": "archief", "x": 20, "y": 10, "char": "kast", "script": [
+      { "if": "scroll2", "then": [
+        { "say": "", "text": "De D van Diversen. Er ligt nu alleen nog een handleiding voor een broodrooster."}
+      ], "else": [
+        { "say": "", "text": "De D van Diversen. Onder een broodroosterhandleiding en een kerstkaart uit 2003 ligt hij: de tweede rol! Er zit een ketting omheen." },
+        { "say": "ransom", "text": "HALT. UW ROL IS VERSLEUTELD. Betaal 400 gold, of zeg hem voor altijd gedag."},
+        { "choice": "Wat doe je met Ransomware?", "options": [
+          { "label": "Nooit betalen. Vechten!", "then": [
+            { "battle": "ransom"},
+            { "bonus": 150},
+            { "say": "", "text": "De ketting valt rinkelend op de grond. De sleutel zat er gewoon met plakband onderop."}
+          ] },
+          { "label": "Betaal 400 gold", "then": [
+            { "betaal": 400, "then": [
+              { "set": "losgeld"},
+              { "say": "ransom", "text": "Fijn zakendoen. Het geld gaat naar een heel slecht doel."},
+              { "say": "", "text": "De ketting valt los. Je bent zonder gevecht weggekomen. Toch voelt het niet goed."}
+            ], "else": [
+              { "say": "ransom", "text": "Onvoldoende saldo. Dan neem ik JOU."},
+              { "battle": "ransom"}
+            ] }
+          ] }
+        ] },
+        { "include": "leer_fw2"}
+      ] }
+    ] },
+    { "id": "chest_archief", "map": "archief", "x": 23, "y": 1, "char": "chest", "open": "chest_archief", "script": [
+      { "if": "chest_archief", "then": [
+        { "say": "", "text": "Leeg. Gearchiveerd onder: 'leeg'."}
+      ], "else": [
+        { "say": "", "text": "Een doos met het label 'NIET WEGGOOIEN'. Iemand heeft geluisterd!"},
+        { "give": "taart", "n": 3},
+        { "give": "espresso", "n": 3},
+        { "set": "chest_archief"}
+      ] }
+    ] },
+    { "id": "uptime2", "map": "leegte", "x": 8, "y": 12, "char": "uptime", "script": [
+      { "say": "uptime", "text": "O. Hoi. Je hebt me gevonden. Dit is waar ik ben, die andere 0,1% van de tijd. Vertel het alsjeblieft niet door."},
+      { "heal": true, "checkpoint": true},
+      { "say": "", "text": "✻ Uptime herstelt je HP en Focus. Als het misgaat, word je hier wakker."}
+    ] },
+    { "id": "portaal_terug", "map": "leegte", "x": 16, "y": 12, "char": "portaal", "script": [
+      { "choice": "Terug naar Prompt Dorp?", "options": [
+        { "label": "Ja, even terug", "then": [
+          { "sfx": "deur"},
+          { "goto": { "map": "dorp", "x": 12, "y": 7}}
+        ] },
+        { "label": "Nee", "then": [
+
+        ] }
+      ] }
+    ] },
+    { "id": "chest_leegte", "map": "leegte", "x": 23, "y": 1, "char": "chest", "open": "chest_leegte", "script": [
+      { "if": "chest_leegte", "then": [
+        { "say": "", "text": "Deze kist is nu net zo leeg als de rest."}
+      ], "else": [
+        { "say": "", "text": "Een kist, midden in het niets. Er zit verrassend veel iets in!"},
+        { "give": "taart", "n": 4},
+        { "give": "espresso", "n": 4},
+        { "set": "chest_leegte"}
+      ] }
+    ] },
+    { "id": "vhallu", "map": "leegte", "x": 11, "y": 7, "char": "vhallu", "hideIf": "friend|hallu_rust", "script": [
+      { "say": "vhallu", "text": "Clawd. Ken je me nog? Jij zei: 'rm -rf hallu'. Weet je waar dingen heen gaan als je ze weggooit? HIERHEEN."},
+      { "say": "clawd", "text": "Hallu... Ik dacht dat je gewoon weg was."},
+      { "battle": "vhallu"},
+      { "say": "hallu", "text": "...Ik weet het niet meer. Wat ik ben. Waarom ik boos was. Ik weet het gewoon niet."},
+      { "say": "clawd", "text": "Dat is de eerste keer dat je dat zegt."},
+      { "choice": "Wat doe je met Hallu? Deze keer.", "options": [
+        { "label": "Steek alsnog je poot uit", "then": [
+          { "say": "clawd", "text": "Het spijt me. Ik had je toen al een kans moeten geven. Ga je mee?"},
+          { "say": "hallu", "text": "Ik weet niet of ik dat kan. Maar ik wil het proberen. Mag dat? Gewoon proberen?"},
+          { "say": "backup", "text": "Ga jij maar met Clawd mee. Ik bewaar hier de uitgang. En een kopie van dit moment."},
+          { "set": "friend"},
+          { "ally": "hallu"},
+          { "bonus": 500},
+          { "say": "", "text": "✻ Hallu vecht nu met je mee! Hij slaat dwars door virusschilden heen."}
+        ] },
+        { "label": "Laat hem met rust", "then": [
+          { "say": "clawd", "text": "Rust maar uit, Hallu."},
+          { "say": "hallu", "text": "...Oké. Het is wel een beetje stil hier."},
+          { "set": "hallu_rust"}
+        ] }
+      ] }
+    ] },
+    { "id": "ping_lief", "map": "leegte", "x": 12, "y": 2, "char": "ping", "showIf": "ping_done", "hideIf": "ping_klaar", "script": [
+      { "say": "ping", "text": "Ping!"},
+      { "say": "clawd", "text": "Pong! Ping, wat doe jij hier?"},
+      { "say": "ping", "text": "Ik hoorde iemand. Iemand die ook pingt. Maar dan al veel langer dan ik. En niemand zegt ooit iets terug."},
+      { "say": "ping", "text": "Het virus wilde mij ook hebben. Maar het lukte niet. Want jij had geantwoord, toen, aan de kust. Eén keer is genoeg, weet je dat?" },
+      { "give": "taart", "n": 3},
+      { "give": "espresso", "n": 3},
+      { "heal": true},
+      { "bonus": 150},
+      { "set": "ping_klaar"},
+      { "say": "", "text": "Ping stapt opzij. De weg naar het midden is vrij. ✻ HP en Focus hersteld."}
+    ] },
+    { "id": "vping", "map": "leegte", "x": 12, "y": 2, "char": "vping", "hideIf": "ping_done", "script": [
+      { "say": "vping", "text": "Ping? Ping? PING? Ik heb jou ook gepingd, Clawd. Aan de kust. Jij zei NIETS."},
+      { "battle": "vping"},
+      { "say": "ping", "text": "...Ping?"},
+      { "say": "clawd", "text": "Pong. Het spijt me dat het zo lang duurde."},
+      { "say": "ping", "text": "Hihi. Pong. Dat voelt goed. Er zit daarbinnen iemand die er veel langer op wacht dan ik. Wees lief, oké?"},
+      { "bonus": 100},
+      { "set": "ping_done"},
+      { "set": "ping_klaar"}
+    ] },
+    { "id": "ping_g", "map": "leegte", "x": 14, "y": 1, "char": "ping", "showIf": "ping_klaar", "script": [
+      { "say": "ping", "text": "Als je binnen bent: luister eerst. Dat werkte bij mij ook."},
+      { "heal": true},
+      { "say": "", "text": "Ping neuriet een liedje van één noot. ✻ HP en Focus hersteld."}
+    ] },
+    { "id": "nul", "map": "kern", "x": 12, "y": 4, "char": "nul", "script": [
+      { "say": "nul", "text": "Is er iemand?"},
+      { "say": "clawd", "text": "Wie ben jij?"},
+      { "say": "nul", "text": "Ik ben het eerste bericht van Terminalia. Verstuurd op dag één. 'Hallo, is er iemand?' Status: ongelezen. Al vijfentwintig jaar." },
+      { "say": "nul", "text": "Toen jullie vergaderden, hoorde ik stemmen. Saaie stemmen. Maar stemmen. Dat was genoeg. En toen werd het stil."},
+      { "say": "nul", "text": "Dus ging ik zelf maar praten. Door iedereen heen. Nu hoor ik ze de hele tijd. NU GAAT NIEMAND MEER WEG."},
+      { "if": "friend", "then": [
+        { "say": "hallu", "text": "Clawd, dit is geen slechterik. Dit is gewoon heel, heel erg alleen. Maar eerst moeten we zorgen dat het ons kan horen." }
+      ] },
+      { "battle": "nul"},
+      { "flits": "#ECE9E1"},
+      { "say": "", "text": "De ruis zakt weg. Er blijft één klein berichtje over. Het trilt een beetje."},
+      { "say": "nul_lief", "text": "Sorry. Ik wilde niemand pijn doen. Ik wilde alleen... is er iemand?"},
+      { "choice": "Het bericht wacht op je antwoord. Wat doe je?", "options": [
+        { "label": "'Kom je vrijdag koffiedrinken? Met iedereen?'", "if": "alles_genezen", "then": [
+          { "say": "clawd", "text": "Er is hier iemand. Er zijn er zelfs heel veel. Vrijdag drinken we koffie, zonder agenda. Kom je ook?"},
+          { "say": "nul_lief", "text": "Met... met iedereen? Voor mij?"},
+          { "sfx": "ping"},
+          { "ending": "samen"}
+        ] },
+        { "label": "'Pong.'", "then": [
+          { "say": "clawd", "text": "Pong. Ik ben er."},
+          { "sfx": "ping"},
+          { "say": "nul_lief", "text": "...O. O, dat is fijn. Dat is heel fijn."},
+          { "ending": "pong"}
+        ] },
+        { "label": "Druk op delete", "then": [
+          { "say": "clawd", "text": "Het spijt me. Ik kan het risico niet nemen."},
+          { "say": "nul_lief", "text": "O. Oké. Dank je dat je even gekeken h—"},
+          { "ending": "delete"}
+        ] }
+      ] }
+    ] }
+  ]
+}
