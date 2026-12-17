@@ -310,7 +310,7 @@
     best = Math.max(best, list[0] ? list[0].score : 0);
     $('best').textContent = best;
     $('fs-best').textContent = best;
-    $('mode').textContent = Store.mode === 'server' ? 'opslag: data/scores.json' : 'opslag: lokaal (start server.js voor JSON)';
+    $('mode').textContent = Store.mode === 'server' ? 'gedeeld scorebord' : 'bewaard op dit apparaat';
   }
   Store.scores().then((all) => renderBoard(all[meta.id] || []));
 

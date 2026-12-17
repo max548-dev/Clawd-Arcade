@@ -16,8 +16,8 @@
   $('site-title').textContent = cfg.site.title;
   $('tagline').textContent = cfg.site.tagline;
   $('mode').textContent = Store.mode === 'server'
-    ? '✻ Verbonden met server.js — scores worden in data/scores.json bewaard.'
-    : 'Geen server gevonden — scores blijven nu lokaal in je browser. Start `node server.js` voor JSON-opslag.';
+    ? '✻ Scores worden gedeeld met iedereen die hier speelt.'
+    : '✻ Je scores worden op dit apparaat bewaard.';
 
   const cards = $('cards');
   const stil = matchMedia('(prefers-reduced-motion: reduce)').matches, plaatjes = [];
