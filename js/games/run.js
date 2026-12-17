@@ -127,10 +127,9 @@
       ctx.fillStyle = '#0f0f0e';
       ctx.fillRect(-30, -30, W + 60, H + 60);
 
-      // parallax raster
-      ctx.fillStyle = 'rgba(217,119,87,0.13)';
-      const off = (this.dist * 0.25) % 40;
-      for (let x = -off; x < W; x += 40) for (let y = 20; y < GROUND - 10; y += 40) ctx.fillRect(x, y, 2, 2);
+      // serverruimte in twee lagen: ver weg schuift langzamer
+      Pix.decor.kasten(ctx, W, GROUND, this.dist * 0.08, this.t, { breed: 46, hoog: 270, kleur: '#111110', rand: '#171614', zaad: 500, licht: 0.4 });
+      Pix.decor.kasten(ctx, W, GROUND, this.dist * 0.22, this.t, { hoog: 170, licht: 0.7 });
 
       // prompt in de hoek
       ctx.font = '500 14px "JetBrains Mono", ui-monospace, monospace';

@@ -114,15 +114,21 @@
     draw(ctx) {
       ctx.fillStyle = '#0f0f0e';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(217,119,87,0.13)';
-      const off = ((-this.camY * 0.3) % 40 + 40) % 40;
-      for (let y = off - 40; y < H; y += 40) for (let x = 20; x < W; x += 40) ctx.fillRect(x, y, 2, 2);
+      // van de serverruimte, door de wolken, naar de sterren
+      const op = -this.camY;
+      Pix.decor.sterren(ctx, W, H, op * 0.1, this.t, Math.min(1, op / 2500));
+      if (op * 0.4 < 320) Pix.decor.kasten(ctx, W, FLOOR + 180 + op * 0.4, 0, this.t, { hoog: 430, licht: 0.6, zaad: 20 });
+      for (let i = 0; i < 3; i++) {
+        const y = ((op * 0.3 + i * 230) % 690) - 80;
+        if (op * 0.3 > y + 80) Pix.decor.wolken(ctx, W, y, this.t * (5 + i * 3) + i * 900, '#1a1917');
+      }
 
       ctx.save();
       ctx.translate(0, -this.camY);
 
       for (const pl of this.plats) {
         if (pl.type === 'ground') {
+          ctx.fillStyle = '#0f0f0e'; ctx.fillRect(0, pl.y, W, H); // de kasten staan achter de vloer
           ctx.fillStyle = ORANGE; ctx.fillRect(0, pl.y, W, 2);
           ctx.fillStyle = 'rgba(217,119,87,.35)';
           for (let x = 0; x < W; x += 48) ctx.fillRect(x, pl.y + 14, 20, 2);

@@ -12,14 +12,23 @@
 
   document.title = `${meta.title} · ${cfg.site.title}`;
   $('title').textContent = meta.title;
-  $('controls').textContent = meta.controls + ' · F = fullscreen' + (game.geluid ? ' · M = geluid aan/uit' : '') + (game.stemmen ? ' · V = stem' : '');
+  // Besturing: "A / B = doen · C = iets" wordt een rij toetsblokjes. Op een touchscreen tonen we de aanraakversie.
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const uitleg = touch ? meta.touch || '' : meta.controls + ' · F = fullscreen' + (game.geluid ? ' · M = geluid' : '') + (game.stemmen ? ' · V = stem' : '');
+  $('controls').replaceChildren(...uitleg.split(' · ').filter(Boolean).map((stuk) => {
+    const li = document.createElement('li'), [toetsen, doet] = stuk.split(' = ');
+    if (doet) for (const t of touch ? [toetsen] : toetsen.split(/\s*\/\s*/)) { const k = document.createElement('kbd'); k.textContent = t; li.append(k); }
+    li.append(doet || stuk);
+    return li;
+  }));
 
   // --- canvas ---
   const cv = $('cv'), ctx = cv.getContext('2d');
   // Canvas-resolutie volgt de getoonde grootte, zodat het ook in fullscreen scherp blijft.
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const scale = Math.min(4, Math.max(1, ((cv.clientWidth || game.W) * dpr) / game.W));
+    // Altijd een heel getal (de browser verkleint netjes): bij bijv. 1,03 krijg je naden tussen pixels en tegels
+    const scale = Math.min(4, Math.max(2, Math.ceil(((cv.clientWidth || game.W) * dpr) / game.W)));
     cv.width = Math.round(game.W * scale); cv.height = Math.round(game.H * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.imageSmoothingEnabled = false;
@@ -39,7 +48,7 @@
   }
   function onFsChange() {
     const on = !!fsEl();
-    $('fs').textContent = on ? '⤡ klein' : '⤢ fullscreen';
+    $('fs').textContent = on ? '⤡' : '⤢';
     $('fs').setAttribute('aria-pressed', on);
     cv.focus();
   }
@@ -51,9 +60,61 @@
     document.addEventListener('webkitfullscreenchange', onFsChange);
   }
 
+  // --- telefoonstand --- het spel vult het hele scherm, ook op iPhones waar fullscreen niet bestaat.
+  // Staat de telefoon rechtop, dan draaien we het spel een kwartslag (werkt dus ook met schermrotatie op slot).
+  const RECHTOP = 'clawd-arcade-rechtop';
+  let groot = false, gedraaid = false, echtFs = false;
+  let rechtop = (() => { try { return localStorage.getItem(RECHTOP) === '1'; } catch { return false; } })();
+  function legUit() {
+    if (!groot) return;
+    const b = innerWidth, h = innerHeight, typt = document.activeElement?.tagName === 'INPUT'; // typen doe je rechtop
+    const staand = h > b;
+    gedraaid = staand && !rechtop && !typt;
+    const L = gedraaid ? h : b, K = gedraaid ? b : h, onder = staand && !gedraaid; // onder: knoppen onder het spel in plaats van ernaast
+    stage.classList.toggle('onder', onder);
+    Object.assign(stage.style, { width: L + 'px', height: K + 'px', transform: gedraaid ? `translateX(${b}px) rotate(90deg)` : 'none' });
+    cv.style.width = Math.floor(onder ? Math.min(L, ((K - 64) * game.W) / game.H) : Math.min(L - 56, (K * game.W) / game.H)) + 'px';
+    $('tel-draai').hidden = !staand && !fsEl();
+  }
+  const opSlot = () => { try { screen.orientation.lock(rechtop ? 'portrait' : 'landscape').catch(() => {}); } catch { /* kan niet op iPhone */ } };
+  function zetGroot(aan) {
+    if (aan === groot) return;
+    groot = aan;
+    stage.classList.toggle('groot', aan); document.documentElement.classList.toggle('groot-open', aan);
+    const root = document.documentElement;
+    if (aan) {
+      legUit();
+      if (root.requestFullscreen) root.requestFullscreen({ navigationUI: 'hide' }).then(() => { echtFs = true; opSlot(); legUit(); }).catch(() => {});
+    } else {
+      gedraaid = echtFs = false;
+      stage.style.width = stage.style.height = stage.style.transform = cv.style.width = '';
+      if (fsEl()) document.exitFullscreen().catch(() => {});
+    }
+  }
+  if (touch) {
+    stage.classList.toggle('geen-score', !!game.stemmen); // de RPG heeft bovenin zijn eigen balk
+    $('fs').hidden = false;
+    $('fs').onclick = () => zetGroot(true);
+    $('tel-uit').onclick = () => { if (state === 'play') togglePause(); zetGroot(false); };
+    $('tel-pauze').onclick = () => togglePause();
+    $('tel-draai').onclick = () => {
+      rechtop = !rechtop;
+      try { localStorage.setItem(RECHTOP, rechtop ? '1' : '0'); } catch { /* ok */ }
+      if (echtFs) opSlot();
+      legUit();
+    };
+    addEventListener('resize', legUit);
+    document.addEventListener('focusin', legUit);
+    document.addEventListener('focusout', () => setTimeout(legUit));
+    // terugknop van Android sluit fullscreen: dan ook uit de telefoonstand
+    document.addEventListener('fullscreenchange', () => { if (echtFs && !fsEl()) { if (state === 'play') togglePause(); zetGroot(false); } });
+  }
+
   // --- geluid --- (alleen voor spellen met "geluid: true")
   const snd = game.geluid ? window.Sound : null;
+  // Bovenaan klein (alleen een teken, met uitleg als je eroverheen gaat), in het pauzescherm voluit
   function geluidKnoppen(el) {
+    const klein = el.id === 'snd', teken = { muziek: '♪', effecten: '✻', stem: 'stem' };
     const label = {
       muziek: () => `♪ muziek ${snd.opt.muziek ? 'aan' : 'uit'}`,
       effecten: () => `✻ effecten ${snd.opt.effecten ? 'aan' : 'uit'}`,
@@ -62,7 +123,8 @@
     el.replaceChildren(...Object.keys(label).filter((wat) => wat !== 'stem' || game.stemmen).map((wat) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn ghost';
-      b.textContent = label[wat]();
+      b.textContent = klein ? teken[wat] : label[wat]();
+      if (klein) { b.title = label[wat]().replace(/^[♪✻] /, ''); b.setAttribute('aria-label', b.title); }
       b.setAttribute('aria-pressed', wat === 'stem' ? snd.opt.stem !== 'uit' : snd.opt[wat]);
       b.onclick = () => wisselGeluid(wat);
       return b;
@@ -103,18 +165,30 @@
 
   const toGame = (e) => {
     const r = cv.getBoundingClientRect();
+    if (gedraaid) return { x: ((e.clientY - r.top) / r.height) * game.W, y: ((r.right - e.clientX) / r.width) * game.H };
     return { x: ((e.clientX - r.left) / r.width) * game.W, y: ((e.clientY - r.top) / r.height) * game.H };
   };
   let swipe = null;
-  cv.addEventListener('pointerdown', (e) => {
+  // Hoeveel is de vinger verschoven, gezien vanuit het (misschien gedraaide) spel?
+  const schuif = (e) => { const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; return gedraaid ? [dy, -dx] : [dx, dy]; };
+  const veeg = ([dx, dy]) => input.presses.push(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : (dy > 0 ? 'ArrowDown' : 'ArrowUp'));
+  // In de telefoonstand telt ook de rand naast het spel mee, zodat je vinger niet in de weg zit
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target !== cv && !(groot && e.target === stage)) return;
     const g = toGame(e);
     input.pointerX = g.x; input.pointerY = g.y;
     swipe = { x: e.clientX, y: e.clientY };
     input.pointerHeld = true;
-    if (state === 'play') { input.action = true; input.held = true; input.clicks.push(g); }
+    if (state === 'play') { input.action = true; input.held = true; if (g.x >= 0 && g.y >= 0 && g.x <= game.W && g.y <= game.H) input.clicks.push(g); }
     else if (state === 'start') start();
   });
-  cv.addEventListener('pointermove', (e) => {
+  stage.addEventListener('pointermove', (e) => {
+    if (e.target !== cv && !(groot && e.target === stage)) return;
+    // Snake: meteen sturen tijdens het vegen, niet pas als je loslaat
+    if (game.vegen && swipe && state === 'play' && e.pointerType === 'touch') {
+      const d = schuif(e);
+      if (Math.max(Math.abs(d[0]), Math.abs(d[1])) > 22) { veeg(d); swipe = { x: e.clientX, y: e.clientY, klaar: true }; }
+    }
     if (e.pointerType !== 'touch' || e.buttons) { const g = toGame(e); input.pointerX = g.x; input.pointerY = g.y; }
   });
   addEventListener('pointerup', (e) => {
@@ -122,13 +196,13 @@
     input.pointerHeld = false;
     // veeg op touchscreens = pijltjestoets (voor Snake)
     if (swipe && state === 'play') {
-      const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) > 30) {
-        input.presses.push(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : (dy > 0 ? 'ArrowDown' : 'ArrowUp'));
-      }
+      const d = schuif(e);
+      if (!swipe.klaar && Math.max(Math.abs(d[0]), Math.abs(d[1])) > 30) veeg(d);
     }
     swipe = null;
   });
+
+  addEventListener('pointercancel', () => { input.held = input.pointerHeld = false; swipe = null; });
 
   // --- schermen ---
   const overlay = $('overlay');
@@ -142,11 +216,17 @@
       <p></p>
       <button class="btn" id="go">Start <kbd>spatie</kbd></button>`);
     overlay.querySelector('p').textContent = meta.description;
+    if (touch) {
+      const tip = document.createElement('p');
+      tip.className = 'tip'; tip.textContent = rechtop ? 'Het spel vult straks je scherm.' : 'Hou je telefoon dwars: het spel vult je hele scherm.';
+      $('go').before(tip);
+    }
     $('go').onclick = start;
   }
 
   function start() {
     if (snd) snd.unlock();
+    if (touch) zetGroot(true);
     game.reset();
     clearFrame(); input.held = false;
     state = 'play';
@@ -187,7 +267,7 @@
     if (form) {
       const field = $('name');
       field.value = name;
-      setTimeout(() => field.focus(), 50);
+      if (!touch) setTimeout(() => field.focus(), 50); // op een telefoon springt anders meteen het toetsenbord open
       form.onsubmit = async (e) => {
         e.preventDefault();
         const n = field.value.trim() || 'anoniem';

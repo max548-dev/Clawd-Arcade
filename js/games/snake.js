@@ -8,7 +8,7 @@
   };
 
   const game = {
-    id: 'snake', W, H, geluid: true, muziek: 'slang',
+    id: 'snake', W, H, geluid: true, muziek: 'slang', vegen: true,
 
     init(cfg) {
       this.cfg = Object.assign({ startStep: 0.12, minStep: 0.055 }, cfg);
@@ -105,8 +105,13 @@
       if (this.shake > 0) ctx.translate((Math.random() * 2 - 1) * this.shake * 20, (Math.random() * 2 - 1) * this.shake * 20);
       ctx.fillStyle = '#0f0f0e';
       ctx.fillRect(-30, -30, W + 60, H + 60);
-      ctx.fillStyle = 'rgba(217,119,87,0.12)';
-      for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) ctx.fillRect(x * C + C / 2 - 1, y * C + C / 2 - 1, 2, 2);
+      Pix.decor.raster(ctx, W, H, C);
+      // het context window: hoe langer Clawd, hoe meer regels er vol staan
+      ctx.fillStyle = 'rgba(217,119,87,0.07)';
+      for (let r = 0; r < ROWS; r++) {
+        const vol = Math.min(1, Math.max(0, this.snake.length / 4 - r));
+        ctx.fillRect(C * (1 + (r * 3) % 4), r * C + 10, vol * C * (8 + (r * 7) % 18), 5);
+      }
       ctx.strokeStyle = ORANGE; ctx.lineWidth = 2;
       ctx.strokeRect(1, 1, W - 2, H - 2);
 

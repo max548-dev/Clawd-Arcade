@@ -26,13 +26,16 @@
     const m = SPR[name];
     const look = !tint && name.startsWith('clawd') ? Pix.outfit : null; // de kleren die de speler heeft gekozen
     if (look && look.kleur) tint = look.kleur;
-    for (let r = 0; r < m.length; r++) {
-      for (let c = 0; c < m[r].length; c++) {
-        const ch = m[r][c];
-        if (ch === '.') continue;
-        ctx.fillStyle = tint && ch !== 'k' ? tint : PAL[ch];
-        ctx.fillRect(Math.round(x + c * s), Math.round(y + r * s), Math.ceil(s), Math.ceil(s));
-      }
+    // Per kleur in één keer vullen: losse blokjes geven naden zodra de sprite schuin of op een halve pixel staat
+    for (const kleur of ['o', 'w', 'k']) {
+      ctx.beginPath();
+      m.forEach((rij, r) => {
+        for (let c = 0; c < rij.length; c++) {
+          if (rij[c] === kleur) ctx.rect(Math.round(x + c * s), Math.round(y + r * s), Math.ceil(s), Math.ceil(s));
+        }
+      });
+      ctx.fillStyle = tint && kleur !== 'k' ? tint : PAL[kleur];
+      ctx.fill();
     }
     if (look) for (const a of look.accs) acc(ctx, a, x, y, s, performance.now() / 1000);
   }
@@ -157,6 +160,50 @@
     };
   }
 
+  // Rustige achtergronden voor de spellen. Bewust donker: wat beweegt en telt, moet eruit springen.
+  const toeval = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }; // vast per i, dus niets flikkert
+  const decor = {
+    // Rij serverkasten die op `grond` staan; `schuif` is hoever de rij naar links is geschoven
+    kasten(ctx, b, grond, schuif, t, { breed = 62, hoog = 120, kleur = '#181715', rand = '#24221f', zaad = 0, licht = 1 } = {}) {
+      const stap = breed + 10, eerste = Math.floor(schuif / stap);
+      for (let i = eerste; (i - eerste - 1) * stap < b; i++) {
+        const x = Math.round(i * stap - schuif), r = toeval(i + zaad);
+        if (r < 0.14) continue; // af en toe een gat
+        const h = Math.round((hoog * (0.5 + r * 0.5)) / 18) * 18, y = grond - h;
+        ctx.fillStyle = rand; ctx.fillRect(x, y, breed, h);
+        ctx.fillStyle = kleur;
+        for (let v = 0; v * 18 < h; v++) ctx.fillRect(x + 3, y + v * 18 + 3, breed - 6, 13);
+        for (let v = 0; v * 18 < h; v++) {
+          const q = toeval(i * 31 + v + zaad), aan = Math.floor(t * (0.6 + q) + q * 9) % 3;
+          ctx.fillStyle = q > 0.75 ? `rgba(127,176,105,${0.45 * licht})` : `rgba(217,119,87,${(aan ? 0.5 : 0.15) * licht})`;
+          ctx.fillRect(x + 8, y + v * 18 + 8, 3, 3);
+          ctx.fillStyle = rand; ctx.fillRect(x + 18, y + v * 18 + 8, (breed - 28) * (0.4 + q * 0.6), 3);
+        }
+      }
+    },
+    // Pixelwolken (de cloud, natuurlijk)
+    wolken(ctx, b, y, schuif, kleur = '#1b1a18') {
+      ctx.fillStyle = kleur;
+      const stap = 210, eerste = Math.floor(schuif / stap);
+      for (let i = eerste; (i - eerste - 1) * stap < b; i++) {
+        const r = toeval(i + 40), x = Math.round(i * stap - schuif + r * 60), yy = Math.round(y + r * 26), w = 90 + Math.round(r * 5) * 10;
+        ctx.fillRect(x, yy + 20, w, 20); ctx.fillRect(x + 10, yy + 10, w - 30, 10); ctx.fillRect(x + 30, yy, w - 70, 10); ctx.fillRect(x + 10, yy + 40, w - 20, 6);
+      }
+    },
+    // Dambord voor spellen op een raster
+    raster(ctx, b, h, c) {
+      ctx.fillStyle = '#131311';
+      for (let y = 0; y * c < h; y++) for (let x = y % 2; x * c < b; x += 2) ctx.fillRect(x * c, y * c, c, c);
+    },
+    sterren(ctx, b, h, schuif, t, alpha = 1) {
+      for (let i = 0; i < 60; i++) {
+        const y = (((toeval(i + 90) * h + schuif) % h) + h) % h;
+        ctx.fillStyle = `rgba(236,233,225,${alpha * (Math.floor(t * 2 + i) % 11 ? 0.2 : 0.5)})`;
+        ctx.fillRect(Math.round(toeval(i) * b), Math.round(y), 2, 2);
+      }
+    },
+  };
+
   // outfit wordt gezet door js/profiel.js: { kleur, accs: [{ acc, accColor? }] }
-  const Pix = window.Pix = { PAL, SPR, draw, acc, size, toDataURL, spark, fx, outfit: { kleur: null, accs: [] } };
+  const Pix = window.Pix = { PAL, SPR, draw, acc, size, toDataURL, spark, fx, decor, outfit: { kleur: null, accs: [] } };
 })();

@@ -118,6 +118,9 @@
         ctx.fillRect(x, y, 2, 12);
       }
 
+      Pix.decor.kasten(ctx, W, FLOOR, 0, this.t, { hoog: 130, kleur: '#131311', rand: '#1a1917', zaad: 70, licht: 0.5 });
+      Pix.decor.wolken(ctx, W, 4, this.t * 8);
+
       ctx.fillStyle = ORANGE;
       ctx.fillRect(-30, FLOOR, W + 60, 2);
 

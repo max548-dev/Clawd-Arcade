@@ -1,4 +1,4 @@
-// Adminmenu voor de RPG: een lade die tijdens het spelen van links naar binnen schuift (F2, de knop, of het Clawd-lipje slepen).
+// Adminmenu voor de RPG: een lade die tijdens het spelen van links naar binnen schuift (F2, of het Clawd-lipje aanklikken of slepen).
 // Alles werkt meteen; het spel loopt gewoon door. De springpunten staan in data/rpg.json onder "admin",
 // het echte werk doet de game (springNaar, pasAan, teleport, roepOp, kopie, herstelSave).
 (function () {
@@ -8,8 +8,6 @@
 
   function init(game, arcade) {
     const cv = document.getElementById('cv');
-    const knop = el('button', { type: 'button', className: 'btn ghost fs-btn', textContent: '⚙ admin', title: 'Adminmenu (F2)' });
-    document.getElementById('fs').before(knop);
     const greep = el('button', { type: 'button', className: 'lade-greep', title: 'Adminmenu (F2, of sleep)', ariaLabel: 'Adminmenu' },
       el('img', { src: Pix.toDataURL('clawd', 3), alt: '', draggable: false }), el('span', {}));
     const binnen = el('div', { className: 'lade-binnen', inert: true });
@@ -297,7 +295,7 @@
       binnen.inert = !open;
       lade.classList.toggle('open', open);
       document.body.classList.toggle('lade-open', open); // het spel schuift opzij, zodat je alles blijft zien
-      greep.setAttribute('aria-expanded', open); knop.setAttribute('aria-pressed', open);
+      greep.setAttribute('aria-expanded', open);
       if (open) sync();
       if (net) {
         const hier = binnen.querySelector('.moment.hier'), vak = binnen.querySelector('.lade-vak');
@@ -331,7 +329,6 @@
     greep.addEventListener('pointerup', los);
     greep.addEventListener('pointercancel', los);
     greep.onclick = () => { if (!versleept) zet(!open); versleept = false; };
-    knop.onclick = () => zet(!open);
 
     lade.addEventListener('keydown', (e) => {
       e.stopPropagation(); // typen mag Clawd niet laten lopen

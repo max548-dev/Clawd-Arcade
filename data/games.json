@@ -7,8 +7,10 @@
     {
       "id": "run",
       "title": "Clawd Run",
+      "kort": "Spring over bugs en pak tokens. Het gaat steeds sneller.",
+      "touch": "Tik = springen · nog een tik in de lucht = dubbele sprong",
       "description": "Ren door de terminal, spring over bugs en pak de ✻ tokens. Vliegende bugs? Blijf laag. Het gaat steeds sneller.",
-      "controls": "Spatie / ↑ / klik = springen (nog een keer in de lucht = dubbele sprong) · P = pauze",
+      "controls": "Spatie / ↑ / klik = springen (2× is dubbel) · P = pauze",
       "settings": {
         "startSpeed": 320,
         "maxSpeed": 760,
@@ -20,8 +22,10 @@
     {
       "id": "catch",
       "title": "Token Regen",
+      "kort": "Vang de ✻, bouw combo's op en ontwijk de bugs.",
+      "touch": "Sleep met je vinger = bewegen",
       "description": "Het regent tokens! Vang de oranje ✻ voor punten en combo's, ontwijk de bugs. Je hebt drie levens.",
-      "controls": "← → / A D / muis of vinger = bewegen · P = pauze",
+      "controls": "← → / A D / muis = bewegen · P = pauze",
       "settings": {
         "lives": 3,
         "moveSpeed": 540
@@ -30,8 +34,10 @@
     {
       "id": "squash",
       "title": "Bug Squash",
+      "kort": "Sla bugs plat in je editor. Maar sla Clawd niet!",
+      "touch": "Tik op de bugs = pletten",
       "description": "Bugs duiken op in je editor-vensters. Klik ze plat voordat ze wegkruipen! Oranje bugs zijn snel en geven meer punten. Sla Clawd niet, dat kost punten.",
-      "controls": "Klik / tik op de bugs · 45 seconden · P = pauze",
+      "controls": "Klik = bug pletten · 45 seconden · P = pauze",
       "settings": {
         "time": 45
       }
@@ -39,8 +45,10 @@
     {
       "id": "snake",
       "title": "Context Snake",
+      "kort": "Eet tokens en word langer. Raak niets aan.",
+      "touch": "Vegen = sturen",
       "description": "Clawd eet tokens en zijn context window groeit. Botst hij tegen de rand, zichzelf of een bug, dan is het game over. Gouden ✻ verdwijnt snel, maar is 50 punten waard.",
-      "controls": "Pijltjes / WASD / vegen op je telefoon · P = pauze",
+      "controls": "Pijltjes / WASD = sturen · P = pauze",
       "settings": {
         "startStep": 0.12,
         "minStep": 0.055
@@ -49,8 +57,10 @@
     {
       "id": "hop",
       "title": "Clawd Hop",
+      "kort": "Stuiter zo hoog mogelijk, tot voorbij de wolken.",
+      "touch": "Sleep met je vinger = bewegen",
       "description": "Stuiter zo hoog mogelijk omhoog. Gestippelde crème platforms breken onder je voeten, lichtoranje platforms bewegen. Val je naar beneden, dan ben je af.",
-      "controls": "← → / A D / muis of vinger = bewegen · door de rand = andere kant · P = pauze",
+      "controls": "← → / A D / muis = bewegen · door de rand kom je er aan de andere kant weer in · P = pauze",
       "settings": {
         "gravity": 1500,
         "bounce": 740,
@@ -60,6 +70,8 @@
     {
       "id": "toren",
       "title": "Server Verdediging",
+      "kort": "Zet Clawds langs het pad en bescherm je server.",
+      "touch": "Tik op een Clawd = kiezen · tik op het veld = neerzetten · tik op een geplaatste Clawd = beter maken of verkopen",
       "description": "Golven bugs kruipen richting je server. Zet Clawds langs het pad, maak ze sterker en hou het zo lang mogelijk vol. Elke vijfde golf komt er een baas mee.",
       "controls": "1-4 = Clawd kiezen · klik = neerzetten of aanklikken · U = beter · X = verkopen · spatie = volgende golf · P = pauze",
       "settings": {
@@ -70,9 +82,12 @@
     },
     {
       "id": "rpg",
+      "uitgelicht": true,
       "title": "Clawd en het Gebroken Kristal",
+      "kort": "Het Context Kristal is gebroken, Evil Boss Dennis wil eeuwig vergaderen en een virus vult de stilte. Een RPG in vier hoofdstukken, met maatjes, muziek, stemmen en drie eindes.",
+      "touch": "Tik = lopen, praten en kiezen",
       "description": "Een RPG-avontuur in vier hoofdstukken, met muziek en stemmen! Eerst breekt het Context Kristal, dan wil Evil Boss Dennis eeuwig vergaderen, en daarna vult een virus de stilte. Veertien gebieden, maatjes die meevechten en drie eindes. Je keuzes bepalen wie je helpt en hoe moeilijk het wordt. Je voortgang wordt automatisch bewaard.",
-      "controls": "Pijltjes/WASD = lopen · Spatie/E = praten en kiezen · X = terug in menu's · B = boek · P = pauze · muis/vinger werkt ook",
+      "controls": "Pijltjes/WASD = lopen · Spatie/E = praten en kiezen · X = terug in menu's · B = boek · P = pauze · muis werkt ook",
       "settings": {}
     }
   ]

@@ -87,11 +87,15 @@
     const body = o.flash ? '#ffffff' : ch.color || ORANGE;
     if (ch.virus) ch = { ...ch, eye: VIRUS };
     const photo = !!ch.img;
-    for (let r = 0; r < m.length; r++) for (let c = 0; c < m[r].length; c++) {
-      const k = m[r][c];
-      if (k === '.') continue;
-      ctx.fillStyle = k === 'k' && !photo ? ch.eye || '#141413' : body;
-      px(ctx, x, y, s, c, r);
+    // Per kleur in één keer vullen, anders zie je een raster als het poppetje doorzichtig is
+    for (const oog of [false, true]) {
+      ctx.beginPath();
+      for (let r = 0; r < m.length; r++) for (let c = 0; c < m[r].length; c++) {
+        const k = m[r][c];
+        if (k !== '.' && (k === 'k' && !photo) === oog) ctx.rect(Math.round(x + c * s), Math.round(y + r * s), Math.ceil(s), Math.ceil(s));
+      }
+      ctx.fillStyle = oog ? ch.eye || '#141413' : body;
+      ctx.fill();
     }
     if (photo) {
       const d = 8.4 * s, cx = x + 5.5 * s, cy = y - d * 0.28;

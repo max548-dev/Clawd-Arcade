@@ -20,21 +20,25 @@
     : 'Geen server gevonden — scores blijven nu lokaal in je browser. Start `node server.js` voor JSON-opslag.';
 
   const cards = $('cards');
-  cfg.games.forEach((g, i) => {
+  const stil = matchMedia('(prefers-reduced-motion: reduce)').matches, plaatjes = [];
+  // Het uitgelichte spel krijgt de brede kaart bovenaan, de rest houdt de volgorde uit games.json
+  const spellen = [...cfg.games].sort((a, b) => !!b.uitgelicht - !!a.uitgelicht);
+  let nr = 0;
+  spellen.forEach((g) => {
     const a = document.createElement('a');
-    a.className = 'card';
+    a.className = 'card' + (g.uitgelicht ? ' groot' : '');
     a.href = `game.html?g=${encodeURIComponent(g.id)}`;
 
     const num = document.createElement('span');
     num.className = 'num';
-    num.textContent = String(i + 1).padStart(2, '0');
+    num.textContent = g.uitgelicht ? '✻ Het grote avontuur' : String(++nr).padStart(2, '0');
     const h = document.createElement('h2'); h.textContent = g.title;
-    const p = document.createElement('p'); p.textContent = g.description;
+    const p = document.createElement('p'); p.textContent = g.kort || g.description;
 
     const top = document.createElement('ol');
     top.className = 'mini-board';
     const list = (scores[g.id] || []).slice(0, 3);
-    if (!list.length) top.innerHTML = '<li class="empty">nog geen scores</li>';
+    if (!list.length) top.innerHTML = '<li class="empty">Zet jij de eerste score?</li>';
     list.forEach((s) => {
       const li = document.createElement('li');
       const n = document.createElement('span'); n.textContent = s.name;
@@ -47,9 +51,16 @@
     play.className = 'play';
     play.textContent = 'Spelen →';
 
-    a.append(num, h, p, top, play);
+    const plaatje = g.uitgelicht ? Plaatjes.maak(g.id, 560, 320) : Plaatjes.maak(g.id, 360, 170);
+    plaatje.stap(1); plaatjes.push(plaatje);
+    const tekst = document.createElement('div');
+    tekst.className = 'card-tekst';
+    tekst.append(num, h, p, top, play);
+    a.append(plaatje.cv, tekst);
     cards.append(a);
   });
+  let beeld = 1;
+  if (!stil) setInterval(() => { if (!document.hidden) { beeld++; plaatjes.forEach((p) => p.stap(beeld)); } }, 180);
 
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
@@ -76,7 +87,7 @@
         b.setAttribute('aria-pressed', Profiel.outfit[soort] === k.id);
         b.onclick = () => {
           if (!mag) { const w = badges.find((x) => x.id === k.badge); $('kledinghint').textContent = `${k.naam} zit nog op slot. ${w.tekst}`; return; }
-          Profiel.draag(soort, k.id); kleedAan(); tekenKasten();
+          Profiel.draag(soort, k.id); kleedAan(); tekenKasten(); plaatjes.forEach((p) => p.stap(beeld));
           $('kasten').querySelectorAll('fieldset')[Object.keys(kleding).indexOf(soort)].querySelector('[aria-pressed="true"]').focus();
           $('kledinghint').textContent = 'Staat hem goed!';
         };
@@ -87,7 +98,7 @@
   $('badgetel').textContent = `${badges.filter((b) => Profiel.heeft(b.id)).length} van ${badges.length}`;
   $('badges').append(...badges.map((b) => {
     const nu = Math.min(b.doel, Profiel.stats[b.stat] || 0), af = Profiel.heeft(b.id);
-    return el('li', { className: af ? 'af' : '' }, el('b', { textContent: (af ? '✻ ' : '') + b.naam }), el('span', { textContent: b.tekst }),
+    return el('li', { className: af ? 'af' : '' }, Plaatjes.icoon(b.id, af), el('b', { textContent: (af ? '✻ ' : '') + b.naam }), el('span', { textContent: b.tekst }),
       ...(af ? [] : [el('div', { className: 'meter' }, el('i', { style: `width:${(nu / b.doel) * 100}%` })), el('small', { textContent: `${nu} / ${b.doel}` })]));
   }));
   $('snel').hidden = $('kleedkamer').hidden = $('prestaties').hidden = false;

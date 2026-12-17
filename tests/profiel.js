@@ -7,6 +7,11 @@ for (const id of spellen) load(`js/games/${id}.js`);
 
 const badges = new Set(data.badges.map((b) => b.id));
 if (badges.size !== data.badges.length) fout('dubbele badge');
+load('js/plaatjes.js');
+for (const id of badges) {
+  const m = Plaatjes.ICOON[id];
+  if (!m || m.some((r) => r.length !== m[0].length || /[^.owygbd]/.test(r))) fout('icoontje ontbreekt of klopt niet:', id);
+}
 for (const k of Object.values(data.kleding).flat()) if (k.badge && !badges.has(k.badge)) fout('kleding met onbekende badge:', k.id, k.badge);
 if (data.badges.find((b) => b.id === 'alleseter').doel !== spellen.length) fout('"alleseter" hoort bij', spellen.length, 'spellen');
 const missies = readJSON('data/rpg.json').opdrachten.length;
